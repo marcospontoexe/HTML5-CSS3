@@ -1,73 +1,88 @@
-# CSS
-**CSS** (Cascading Style Sheets), uma linguagem que descreve como os elementos HTML devem ser formatados para exibição.
+# Apostila de CSS
 
-- **Não é linguagem de programação**, pois não conseguimos realizar comandos condicionais (_if/else_), nem laços de repetição (_for/while_) ou nem funções, por exemplo.
-- É uma linguagem descritiva para estilizar páginas web, visualizadas em navegadores.
-- Folhas de estilo externas são armazenadas em arquivos com extensão `.css`, para serem aproveitadas em diversas páginas HTML, economizando o trabalho de formatação.
+Anotações de estudo sobre CSS, a linguagem que define a aparência das páginas web: cores, fontes, espaçamentos e a posição de cada elemento na tela. O texto é para quem já conhece o básico de HTML (se não for o seu caso, comece pela [apostila de HTML](../HTML/README.md)). Ao final, você vai saber escrever regras CSS, escolher os elementos que elas afetam, controlar a caixa que cada elemento ocupa e formatar textos, tabelas e formulários. A maioria dos exemplos é uma página completa, pronta para copiar e abrir no navegador, e várias seções apontam para pastas do repositório com mais exemplos.
 
----
+## Índice
 
-## Regra CSS
-
-O CSS permite alterar completamente o visual de uma página web, apenas trocando o conjunto de formatação CSS.
-
-Em resumo: **HTML + CSS**
-
-- O HTML estrutura o layout de um documento web, ou seja, organiza os elementos visuais de um documento.
-- O CSS formata a exibição dos elementos HTML.
-
-Entendemos CSS por uma linguagem descritiva que permite a formatação visual de elementos de um documento HTML. Logo, não é uma linguagem de programação.
-
-Basicamente, o CSS é composto por regras que indicam como formatar elementos HTML. É o navegador que interpreta as regras de associação entre um documento HTML e seu CSS, e as aplica ao documento, modificando sua aparência.
-
-A composição de uma regra está exibida na Figura a seguir:
-
-![Figura 1: Sintaxe da Regra CSS](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/CSS/imgens/1.jpeg)
-
-* [Veja como configurar cores](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/02-cores).
-* [Vejam mais sobre tipografia (fontes)](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/03-tipografia(fontes)).
-* [Veja como fazer alinhamento](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/04-alinhamento).
-* [Resposividade](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/08-responsividade).
-* [Imagens de fundo](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/09-imagens-fundo).
-* [Mediaquery](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/10-mediaquery).
-
----
-
-## Tipos de CSS
-
-### Sintaxe da regra CSS
-
-- **SELETOR**: indica o elemento HTML que recebe o estilo definido no bloco de declarações.
-- **BLOCO DE DECLARAÇÃO**: delimitado por chaves `{ }`, mantém declarações separadas por `;`, onde temos: uma **PROPRIEDADE CSS** e seu **VALOR**, separados por `:`.
-
-As regras de estilo CSS podem ser definidas de três formas:
-
-1. **Inline**: as regras são definidas dentro de uma tag HTML.
-2. **Interna**: as regras são definidas no cabeçalho do documento HTML.
-3. **Externa**: as regras são definidas em um documento separado, externo a todas as páginas HTML.
-
-Vamos praticar cada uma dessas formas de definir estilo para os elementos HTML.
+- [O que é CSS](#o-que-é-css)
+- [Sintaxe da regra CSS](#sintaxe-da-regra-css)
+- [Onde escrever o CSS](#onde-escrever-o-css)
+  - [CSS inline](#css-inline)
+  - [CSS interno](#css-interno)
+  - [CSS externo](#css-externo)
+- [Seletores](#seletores)
+  - [Seletor de elemento](#seletor-de-elemento)
+  - [Seletor de id](#seletor-de-id)
+  - [Seletor de classe](#seletor-de-classe)
+  - [Agrupamento de seletores](#agrupamento-de-seletores)
+  - [Seletores de combinação](#seletores-de-combinação)
+  - [Pseudoclasses](#pseudoclasses)
+  - [Pseudoelementos](#pseudoelementos)
+- [Box model: a caixa de cada elemento](#box-model-a-caixa-de-cada-elemento)
+  - [Tipos de caixa](#tipos-de-caixa)
+  - [As tags div e span](#as-tags-div-e-span)
+  - [Tags semânticas de agrupamento](#tags-semânticas-de-agrupamento)
+  - [Propriedade padding](#propriedade-padding)
+  - [Propriedade margin](#propriedade-margin)
+- [Posicionamento](#posicionamento)
+- [Variáveis CSS](#variáveis-css)
+- [Formatação de texto](#formatação-de-texto)
+- [Tabelas](#tabelas)
+- [Formulários](#formulários)
+  - [Mesmo HTML, dois visuais](#mesmo-html-dois-visuais)
+- [Outros temas com exemplos no repositório](#outros-temas-com-exemplos-no-repositório)
 
 ---
 
-#### 1. Sintaxe: Regra CSS inline
+## O que é CSS
 
-Utiliza o atributo `style` do elemento HTML.  
-O código CSS é adicionado diretamente no elemento HTML por meio do atributo `style`: 
+CSS (*Cascading Style Sheets*, ou folhas de estilo em cascata) é a linguagem que descreve como os elementos HTML aparecem na tela. O HTML organiza o conteúdo (este trecho é um título, aquele é uma lista); o CSS diz como cada parte deve ser exibida: cor, fonte, tamanho, espaçamento, posição. Trocando só o CSS, a mesma página ganha outro visual, como mostra a seção [Mesmo HTML, dois visuais](#mesmo-html-dois-visuais).
+
+- Não é uma linguagem de programação. Em vez de dar ordens passo a passo ao computador, você descreve o resultado que quer, e o navegador se encarrega de desenhá-lo.
+- O CSS é formado por regras. O navegador lê as regras, descobre a quais elementos do HTML cada uma se aplica e muda a aparência desses elementos.
+- As regras costumam ficar num arquivo separado, com extensão `.css`. Várias páginas podem usar o mesmo arquivo, então o visual é escrito uma vez só e vale para o site inteiro.
+
+---
+
+## Sintaxe da regra CSS
+
+Cada regra diz quais elementos estilizar e como. A Figura 1 mostra as partes de uma regra:
+
+![Figura 1: sintaxe da regra CSS](imgens/1.jpeg)
+
+- Seletor: indica quais elementos HTML recebem o estilo. Na figura, `p` escolhe todos os parágrafos.
+- Bloco de declarações: fica entre chaves `{ }` e reúne as declarações da regra.
+- Declaração: uma propriedade CSS e o valor dela, separados por dois-pontos (`:`) e terminados por ponto e vírgula (`;`). Na figura, `text-align: center;` centraliza o texto, e `color: blue;` o deixa azul.
+
+---
+
+## Onde escrever o CSS
+
+As regras CSS podem ficar em três lugares:
+
+1. Inline: dentro da própria tag HTML, no atributo `style`.
+2. Interno: no cabeçalho do documento HTML, dentro da tag `<style>`.
+3. Externo: num arquivo `.css` separado, ligado às páginas HTML.
+
+As três formas funcionam, mas só a externa é considerada boa prática, pelos motivos explicados em cada uma. Para testar os exemplos, siga os passos de [Como testar os exemplos](../HTML/README.md#como-testar-os-exemplos), na apostila de HTML. Para ver quais estilos o navegador aplicou a um elemento, clique nele com o botão direito e escolha **Inspecionar** (ou aperte **F12**): a ferramenta de inspeção mostra as regras CSS que valem para aquele elemento.
+
+### CSS inline
+
+O CSS é escrito direto no elemento HTML, no atributo `style`:
 
 ```html
 <p style="text-align: right;">texto</p>
 ```
 
-**Evite usar esta prática!** Ela mistura o código HTML com CSS e não permite o reuso do CSS, tornando a manutenção e evolução do código mais complexa.
+Evite esta forma. Ela mistura HTML com CSS e impede o reaproveitamento do estilo: cada elemento carrega as próprias declarações, e mudar o visual exige editar tag por tag.
 
-Vamos criar um documento HTML formatado com folha de estilo CSS, para visualização em um navegador. Também vamos utilizar a ferramenta de inspeção de página do navegador Google Chrome.
+Exemplo completo:
 
 ```html
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">    
+    <meta charset="UTF-8">
     <title>Página HTML com CSS</title>
 </head>
 <body>
@@ -78,44 +93,38 @@ Vamos criar um documento HTML formatado com folha de estilo CSS, para visualiza�
 </html>
 ```
 
-> **Dica:** Você pode utilizar um ambiente integrado de desenvolvimento, ou IDE – do inglês *Integrated Development Environment* –, como o Visual Studio Code da Microsoft ([https://code.visualstudio.com/download](https://code.visualstudio.com/download)).
+![Figura 2: HTML com CSS inline](imgens/2.jpeg)
 
-![Figura 2: HTML com CSS inline](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/CSS/imgens/2.jpeg)
+### CSS interno
 
----
-
-#### 2. Sintaxe: Regra CSS interna
-
-O código CSS é inserido em um elemento `<style>`, que geralmente fica dentro da seção `<head>`:
+O CSS fica dentro de um elemento `<style>`, geralmente na seção `<head>`:
 
 ```html
-<head>    
+<head>
    <title>Página HTML com CSS</title>
    <style>
       p {
-         color: blue; 
-         font-family: Verdana; 
+         color: blue;
+         font-family: Verdana;
       }
    </style>
 </head>
 ```
 
-Também evite usar esta prática! Ela deixa no mesmo arquivo o código HTML e o código CSS, o que não permite o reuso do CSS, podendo gerar duplicidade de código e tornar a manutenção e evolução do código mais complexa.
+Também evite esta forma. O CSS fica no mesmo arquivo do HTML e não pode ser usado por outras páginas: cada página repete as regras, e uma mudança precisa ser feita em todas elas.
 
-Vamos criar um documento HTML formatado com folha de estilo CSS, para visualização em um navegador.
-
-Siga os passos indicados a seguir para ver o CSS interno funcionando:
+Exemplo completo:
 
 ```html
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">    
+    <meta charset="UTF-8">
     <title>Página HTML com CSS</title>
     <style>
         p {
-            color: deepskyblue; 
-            font-family: Verdana; 
+            color: deepskyblue;
+            font-family: Verdana;
             text-align: center;
         }
         h1 {
@@ -131,14 +140,11 @@ Siga os passos indicados a seguir para ver o CSS interno funcionando:
 </html>
 ```
 
-![Figura 3: HTML com CSS interna](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/CSS/imgens/3.jpeg)
----
+![Figura 3: HTML com CSS interno](imgens/3.jpeg)
 
-#### 3. Sintaxe: Regra CSS externa
+### CSS externo
 
-O código CSS é colocado em um arquivo `.css`, separadamente do arquivo `.html`.  
-
-Neste caso, precisamos ligar o arquivo `.css` ao arquivo `.html`, o que é realizado por um link adicionado ao elemento `<head>`:
+O CSS fica num arquivo `.css` separado. Para ligar esse arquivo à página, coloque uma tag `<link>` no `<head>`. O atributo `href` traz o caminho do arquivo CSS, a partir da pasta da página HTML:
 
 ```html
 <head>
@@ -146,18 +152,24 @@ Neste caso, precisamos ligar o arquivo `.css` ao arquivo `.html`, o que é reali
 </head>
 ```
 
-**Esta é uma boa prática!** Ela separa os arquivos de HTML e CSS, permitindo o reuso do CSS, evitando duplicidade de código, o que torna a manutenção e evolução do código menos complexa.
+Esta é a boa prática. HTML e CSS ficam separados, e um único arquivo de estilo serve a todas as páginas do site: o estilo é escrito uma vez, e qualquer mudança nele vale para todas as páginas.
 
-Vamos criar um documento HTML formatado com folha de estilo CSS, para visualização em um navegador.
+No exemplo completo, o arquivo CSS fica numa subpasta `css`, por isso o `href` é `css/style.css`. A estrutura de pastas fica assim:
 
-Siga os passos indicados a seguir para ver o CSS externo funcionando:
+```text
+minha-pagina/
+├── index.html
+└── css/
+    └── style.css
+```
 
-Arquivo HTML:
+Arquivo `index.html`:
+
 ```html
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">    
+    <meta charset="UTF-8">
     <title>Página HTML com CSS</title>
     <link href="css/style.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -169,11 +181,12 @@ Arquivo HTML:
 </html>
 ```
 
-Arquivo CSS:
+Arquivo `css/style.css`:
+
 ```css
 p {
-    color: deepskyblue; 
-    font-family: Verdana; 
+    color: deepskyblue;
+    font-family: Verdana;
     text-align: center;
 }
 
@@ -182,36 +195,34 @@ h1 {
 }
 ```
 
-![Figura 4: HTML com CSS externo](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/CSS/imgens/4.jpeg)
+![Figura 4: HTML com CSS externo](imgens/4.jpeg)
 
-[Veja mais exemplos sobre regra de estilo](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/01-estilos).
-
----
-
-## Seletores CSS
-
-Os **seletores CSS** são usados para "encontrar" (ou selecionar) os elementos HTML que desejamos estilizar.
-
-Podemos organizar os seletores CSS nas seguintes categorias:
-
-1. **Seletor de elemento.**
-2. **Seletor de id.**
-3. **Seletor de classe.**
-4. **Seletores de combinação** (agrupa elementos).
-5. **Seletores de pseudo classe** (seleciona elementos com base em um determinado estado).
-6. **Seletores de pseudo elemento** (Um pseudo-elemento permite estilizar partes específicas de um elemento que não podem ser acessadas diretamente no HTML.)
-
-Vamos conhecer melhor cada um deles.
+[Mais exemplos das três formas de escrever o CSS](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/01-estilos).
 
 ---
 
-### Seletor de elemento CSS
-Seleciona qual elemento HTML receberá o estilo, baseado no seu nome HTML, ou tag.
+## Seletores
 
-#### Exemplos de seletores:
+Os seletores escolhem os elementos HTML que recebem o estilo. Os tipos mais usados:
 
-- **`p`** serve para formatar um elemento HTML `<p>`.
-- **`*`** serve para formatar elementos HTML de qualquer tipo.
+- Os seletores de elemento, de id e de classe escolhem elementos pelo nome da tag, pelo atributo `id` ou pelo atributo `class`.
+- O agrupamento aplica as mesmas declarações a vários seletores de uma vez.
+- Os seletores de combinação escolhem elementos pela posição em relação a outros, como as células que estão dentro de uma tabela.
+- As pseudoclasses escolhem elementos num estado especial, como um link com o mouse em cima.
+- Os pseudoelementos estilizam uma parte de um elemento, como a primeira letra de um parágrafo.
+
+Mais exemplos de seletores no repositório:
+
+- [Curso em Vídeo](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/05-seletores)
+- [Udemy: Desenvolvedor Web Completo](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Udemy/Desenvolvedor%20web%20completo/01-seletores)
+- [Udemy: Desenvolvimento Web Completo](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Udemy/Desenvolvimento%20Web%20Completo%202022/02-Seletores)
+
+### Seletor de elemento
+
+Escolhe elementos pelo nome da tag:
+
+- `p` escolhe todos os elementos `<p>`.
+- `*`, o seletor universal, escolhe todos os elementos da página.
 
 ```html
 <!DOCTYPE html>
@@ -225,7 +236,7 @@ Seleciona qual elemento HTML receberá o estilo, baseado no seu nome HTML, ou ta
       p { /* formatação para elemento HTML <p> */
          text-align: center;
          color: red;
-      } 
+      }
    </style>
 </head>
 <body>
@@ -238,19 +249,13 @@ Seleciona qual elemento HTML receberá o estilo, baseado no seu nome HTML, ou ta
 </html>
 ```
 
-![Figura 5: Seletor de elemento CSS](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/CSS/imgens/5.jpeg)
+Os títulos `<h2>` e `<h3>` recebem a fonte e a cor do seletor `*`. Os parágrafos também recebem a fonte do `*`, mas ficam vermelhos e centralizados. As duas regras definem `color`, e a regra `p` vence porque é mais específica: escolhe só parágrafos, enquanto `*` escolhe tudo.
 
-[Veja mais exemplos de uso com seletores](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/05-seletores).
+![Figura 5: seletor de elemento](imgens/5.jpeg)
 
----
+### Seletor de id
 
-### Seletor de id CSS
-
-O seletor usa o atributo `id` (identificador) de um elemento HTML para selecionar um elemento específico.
-
-O `id` de um elemento **é único dentro de uma página HTML**, logo o seletor de id é aplicado em um único elemento da página.
-
-**USO CORRETO:** escreva um caractere hash (`#`), seguido do `id` do elemento.
+Escolhe um elemento pelo atributo `id`. Como o `id` é único na página, esse seletor estiliza um único elemento. Escreva `#` seguido do id:
 
 ```html
 <!DOCTYPE html>
@@ -266,15 +271,15 @@ O `id` de um elemento **é único dentro de uma página HTML**, logo o seletor d
 <body>
    <p id="para1">Olá mundo!</p>
    <p>Este parágrafo não é afetado pelo estilo.</p>
+</body>
+</html>
 ```
 
-![Figura 6: Seletor de id CSS](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/CSS/imgens/6.jpeg)
+![Figura 6: seletor de id](imgens/6.jpeg)
 
----
+### Seletor de classe
 
-### Seletor de classe CSS
-
-O seletor de classe seleciona elementos HTML com um atributo de `class` específico. Para selecionar elementos de uma classe, escrevemos um ponto (`.`), seguido do nome da classe.
+Escolhe os elementos que têm uma classe no atributo `class`. Escreva um ponto (`.`) seguido do nome da classe. Ao contrário do id, a mesma classe pode estar em quantos elementos você quiser:
 
 ```html
 <!DOCTYPE html>
@@ -294,9 +299,9 @@ O seletor de classe seleciona elementos HTML com um atributo de `class` específ
 </html>
 ```
 
-![Figura 7: Seletor de classe CSS](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/CSS/imgens/7.jpeg)
+![Figura 7: seletor de classe](imgens/7.jpeg)
 
-Elementos HTML também podem se referir a mais de uma classe.
+Um elemento também pode ter mais de uma classe: basta separar os nomes por espaço, como em `class="center large"`. No exemplo a seguir, o seletor `p.center` junta elemento e classe e escolhe só os `<p>` que têm a classe `center`. Por isso o `<h1>`, que também tem essa classe, não é afetado.
 
 ```html
 <!DOCTYPE html>
@@ -320,105 +325,11 @@ Elementos HTML também podem se referir a mais de uma classe.
 </html>
 ```
 
-![Figura 8: Seletor de classe CSS](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/CSS/imgens/8.jpeg)
+![Figura 8: elemento com duas classes](imgens/8.jpeg)
 
----
+### Agrupamento de seletores
 
-### Seletor de pseudoclasse CSS
-
-Uma **pseudoclasse** é usada para definir um estado especial de um elemento. Pode ser usado para estilizar um elemento quando um usuário passa o mouse sobre ele, ou quando é um link visitado, ou quando o elemento estiver em foco, por exemplo.
-
-**Sintaxe para pseudoclasse:**  
-```
-selector:pseudo-class { property: value; }
-```
-
-```html
-<!DOCTYPE html>
-<html>
-   <head>
-      <style>
-         a:link {    /* pseudo-classe p/ link NÃO VISITADO */
-         color: red;
-         }
-         a:visited { /* pseudo-classe p/ link VISITADO*/
-         color: green;
-         }
-         a:hover {   /* pseudo-classe p/ MOUSE SOBRE o link */
-         color: hotpink;
-         }
-         a:active {   /* pseudo-classe p/ link SELECIONADO*/
-         color: blue;
-         }
-      </style>
-   </head>
-   <body>
-      <h2>Estilo para link, dependendo do seu estado</h2>
-      <p><b><a href="default.asp" target="_blank">Este é um link</a></b></p>
-      <dl>
-         <dt>
-            <p><b>Importante 1:</b>
-         </dt>
-         <dd><b>a:hover</b> DEVE vir depois de <b>a:link</b> e <b>a:visited</b>, para ser efetivo no CSS.</dd>
-         <dt>
-            <p><b>Importante 2:</b> 
-         </dt>
-         <dd><b>a:active</b> DEVE vir depois de <b>a:hover</b>, para ser efetivo no CSS.</dd>
-      </dl>
-   </body>
-</html>
-```
-
----
-
-### Seletor de pseudo elemento CSS
-Um **pseudo-elemento** permite **estilizar partes específicas de um elemento** que não podem ser acessadas diretamente no HTML. Ele simula (ou "finge", daí o "pseudo") a existência de um elemento novo dentro de outro — **sem alterar o HTML**.
-
-Ele é escrito com **dois-pontos duplos `::`** (embora os navegadores aceitem um só por compatibilidade antiga).
-
-| Pseudo-elemento  | O que faz                                                 |
-| ---------------- | --------------------------------------------------------- |
-| `::before`       | Insere conteúdo antes do conteúdo real do elemento        |
-| `::after`        | Insere conteúdo depois do conteúdo real do elemento       |
-| `::first-letter` | Estiliza a **primeira letra** de um bloco de texto        |
-| `::first-line`   | Estiliza a **primeira linha** visível de um parágrafo     |
-| `::selection`    | Estiliza o texto selecionado pelo usuário                 |
-| `::placeholder`  | Estiliza o texto de dica (placeholder) dentro de um input |
-
-#### `::before` e `::after`
-
-```css
-p::before {
-  content: "→ ";
-  color: red;
-}
-```
-
-Isso adiciona uma setinha antes do conteúdo de todos os `<p>` (parágrafos), sem alterar o HTML.
-
-#### `::first-letter`
-
-```css
-p::first-letter {
-  font-size: 2em;
-  color: blue;
-}
-```
-
-Deixa a **primeira letra** de cada parágrafo grande e azul (como em livros antigos).
-
-#### `::selection`
-
-```css
-::selection {
-  background: yellow;
-  color: black;
-}
-```
-
-### Seletor de agrupamento CSS
-
-Para minimizar o código, podemos agrupar os seletores, separando cada seletor com uma vírgula.
+Para aplicar as mesmas declarações a vários seletores, escreva-os separados por vírgula. Assim o bloco de declarações aparece uma vez só, em vez de se repetir para cada seletor:
 
 ```html
 <!DOCTYPE html>
@@ -439,101 +350,174 @@ Para minimizar o código, podemos agrupar os seletores, separando cada seletor c
 </html>
 ```
 
-![Figura 9: Seletor de agrupamento CSS](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/CSS/imgens/9.jpeg)
+![Figura 9: agrupamento de seletores](imgens/9.jpeg)
+
+### Seletores de combinação
+
+Um seletor de combinação escolhe elementos pela relação com outros elementos. Os dois mais comuns:
+
+| Seletor | O que escolhe | Exemplo |
+| --- | --- | --- |
+| `A B` (com espaço) | Os elementos B que estão dentro de A, em qualquer nível | `#clientes td`: as células da tabela que tem o id `clientes` |
+| `A > B` | Só os elementos B que são filhos diretos de A | `ul > li`: os itens do primeiro nível de uma lista |
+
+Os exemplos das seções [Tabelas](#tabelas) e [Formulários](#formulários) usam o primeiro tipo, em `#clientes td` e `.campo .tag`.
+
+### Pseudoclasses
+
+Uma pseudoclasse escolhe um elemento quando ele está num estado especial: um link já visitado, um elemento com o mouse em cima, um campo de formulário selecionado. Escreva o seletor, dois-pontos e o nome da pseudoclasse:
+
+```css
+seletor:pseudoclasse { propriedade: valor; }
+```
+
+O exemplo muda a cor de um link conforme o estado dele:
+
+```html
+<!DOCTYPE html>
+<html>
+   <head>
+      <style>
+         a:link {    /* pseudoclasse p/ link NÃO VISITADO */
+         color: red;
+         }
+         a:visited { /* pseudoclasse p/ link VISITADO*/
+         color: green;
+         }
+         a:hover {   /* pseudoclasse p/ MOUSE SOBRE o link */
+         color: hotpink;
+         }
+         a:active {  /* pseudoclasse p/ link no momento do CLIQUE */
+         color: blue;
+         }
+      </style>
+   </head>
+   <body>
+      <h2>Estilo para link, dependendo do seu estado</h2>
+      <p><b><a href="https://developer.mozilla.org/pt-BR/" target="_blank">Este é um link</a></b></p>
+   </body>
+</html>
+```
+
+A ordem das regras importa: `a:hover` precisa vir depois de `a:link` e `a:visited`, e `a:active`, depois de `a:hover`. As quatro regras têm o mesmo peso, então, quando mais de uma vale ao mesmo tempo (um link visitado com o mouse em cima, por exemplo), vence a que foi escrita por último. Na ordem errada, as cores de `:hover` e `:active` podem nunca aparecer.
+
+### Pseudoelementos
+
+Um pseudoelemento estiliza uma parte de um elemento que não tem tag própria no HTML, como a primeira letra de um parágrafo. Ele funciona como um elemento a mais, criado só no CSS (daí o "pseudo"), sem mudar o HTML.
+
+A sintaxe usa dois-pontos duplos (`::`). Nos quatro pseudoelementos mais antigos (`::before`, `::after`, `::first-letter` e `::first-line`), os navegadores também aceitam um só `:`, por compatibilidade com versões antigas do CSS.
+
+| Pseudoelemento | O que faz |
+| --- | --- |
+| `::before` | Insere conteúdo antes do conteúdo do elemento |
+| `::after` | Insere conteúdo depois do conteúdo do elemento |
+| `::first-letter` | Estiliza a primeira letra de um bloco de texto |
+| `::first-line` | Estiliza a primeira linha visível de um parágrafo |
+| `::selection` | Estiliza o trecho de texto que o usuário seleciona |
+| `::placeholder` | Estiliza o texto de dica (*placeholder*) dentro de um campo de formulário |
+
+#### `::before` e `::after`
+
+```css
+p::before {
+  content: "→ ";
+  color: red;
+}
+```
+
+Coloca uma seta vermelha antes do texto de todos os parágrafos, sem mudar o HTML. O `::before` e o `::after` só aparecem quando a regra tem a propriedade `content`, que define o que será inserido.
+
+#### `::first-letter`
+
+```css
+p::first-letter {
+  font-size: 2em;
+  color: blue;
+}
+```
+
+Deixa a primeira letra de cada parágrafo com o dobro do tamanho e azul, como nos livros antigos.
+
+#### `::selection`
+
+```css
+::selection {
+  background: yellow;
+  color: black;
+}
+```
+
+Muda as cores do texto que o usuário seleciona com o mouse: fundo amarelo e letra preta. Sem nada antes do `::`, a regra vale para a página inteira.
 
 ---
 
-## CSS para a “box” (caixa) de elemento HTML
+## Box model: a caixa de cada elemento
 
-Quase todos os elementos HTML podem ser compreendidos como uma **box** (caixa), permitindo agrupamentos horizontal ou vertical, ou ainda inseridas uma dentro da outra.
+Quase todo elemento HTML é desenhado como uma caixa (*box*, em inglês). As caixas ficam lado a lado, uma embaixo da outra ou uma dentro da outra, e boa parte do trabalho com CSS consiste em definir o tamanho, as bordas e os espaçamentos delas. Esse modelo se chama *box model*. A Figura 10 mostra as camadas de uma caixa:
 
-As propriedades CSS evidenciam essa compreensão, pois você precisará indicar a dimensão dos elementos HTML, como largura e altura, ou sua cor, posição relativa aos demais elementos, ou ainda posição do seu conteúdo interno, e assim por diante.
+![Figura 10: as camadas da caixa de um elemento HTML](imgens/10.jpg)
 
-A **box** que representa um elemento HTML tem algumas propriedades que definem o espaço que ocupam na página web, como relacionado abaixo:
+De dentro para fora:
 
-- `height`: altura do elemento; é definida em pixel (ex: `50px`) ou em porcentagem (ex: `30%`).
-- `width`: largura do elemento; é definida em pixel (ex: `80px`) ou em porcentagem (ex: `50%`).
-- `border`: linha que envolve o elemento.
-- `margin`: espaço externo ao elemento.
-- `padding`: espaço interno ao elemento, entre a borda e o conteúdo.
+- Conteúdo (*content*): o texto, a imagem ou os elementos que a caixa guarda. Na figura, é o "bla bla bla" do centro. As propriedades `width` (largura) e `height` (altura) definem o tamanho do conteúdo, em pixels (`80px`) ou em porcentagem do elemento que contém a caixa (`50%`).
+- Preenchimento (`padding`): o espaço entre o conteúdo e a borda.
+- Borda (`border`): a linha em volta do preenchimento. Tem espessura, estilo e cor, como em `border: 2px solid black`.
+- Contorno (`outline`): uma linha desenhada por fora da borda. É pouco usado. Ao contrário da borda, não ocupa espaço: é desenhado por cima da margem.
+- Margem (`margin`): o espaço externo, entre a borda e os elementos vizinhos.
 
-Veja como é compreendida a box de um elemento HTML, exibida na Figura a seguir:
+Uma `<div>` sem estilo tem só o conteúdo, sem preenchimento, borda, contorno ou margem. Outros elementos já vêm com espaçamentos definidos pelo navegador: o `<body>` tem margem de 8px, parágrafos e títulos têm margem em cima e embaixo, e as listas têm preenchimento à esquerda, onde ficam os marcadores.
 
-![Figura 10: Box do elemento HTML, formatada pelo CSS](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/CSS/imgens/10.jpg)
+Por padrão, `width` e `height` medem só o conteúdo, e o espaço que a caixa ocupa na tela é a soma de tudo. Um elemento com `width: 200px`, `padding: 20px` e `border: 2px solid black` ocupa 200 + 2 × 20 + 2 × 2 = 244 pixels de largura, sem contar a margem (o preenchimento e a borda entram duas vezes, uma de cada lado). Com a declaração `box-sizing: border-box`, `width` e `height` passam a incluir o preenchimento e a borda, e o mesmo elemento ocupa exatamente 200 pixels. O exemplo da seção [Formulários](#formulários) usa esse recurso.
 
-Tudo começa a partir do conteúdo (content), que representamos acima com o bla 
-bla bla… Por padrão, toda caixa é composta apenas pelo conteúdo e não possui 
-padding, nem border, nem outline e nem margin. Uma exceção curiosa é o 
-elemento <body> que já vem com uma margin de 8px. 
+Mais exemplos no repositório:
 
-Todo conteúdo possui uma largura (**width**) e uma altura (**height**) e a esse conjunto 
-de propriedades, damos o nome de box-size (tamanho da caixa). O tamanho da 
-caixa não inclui as medidas de padding, border, outline e margin. 
+- [Caixas (Curso em Vídeo)](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/06-caixas)
+- [Box model (Udemy)](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Udemy/Desenvolvimento%20Web%20Completo%202022/01-box)
+- [box-sizing](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Udemy/Desenvolvimento%20Web%20Completo%202022/05-boxsizing)
 
-Depois do conteúdo e de seu tamanho, vamos nos focar na **borda** que fica em volta 
-dele. Ela pode ter uma espessura, uma cor e um formato. 
+### Tipos de caixa
 
-Entre a borda e o conteúdo - da borda para dentro - temos o preenchimento 
-(**padding**) e da borda para fora, temos a margem (**margin**). 
+Conforme o comportamento da caixa, o elemento é de um de dois tipos:
 
+- Bloco (*block-level*): sempre começa numa linha nova e ocupa toda a largura do elemento que o contém. Se não estiver dentro de outra caixa, ocupa 100% da largura do `<body>`. O mais conhecido é a `<div>`; as tags semânticas do HTML5, como `<main>`, `<section>` e `<aside>`, também são de bloco.
+- Linha (*inline-level*): não começa numa linha nova. Aparece no ponto exato em que foi escrito, no meio do texto, e ocupa só a largura do próprio conteúdo.
 
-Entre a margem e a borda, podemos determinar o contorno (**outline**) que é muito 
-pouco utilizado, mas existe. Ele é um traçado visual que podemos criar fora da borda 
-e o cálculo da sua espessura faz parte da margem estabelecida. 
+Alguns elementos de bloco:
 
-### Tipos de Caixa 
-Dependendo do comportamento da caixa, podemos classificar um elemento em uma de duas categorias: 
-* Caixa do tipo **block-level**: Um elemento dito block-level sempre vai se iniciar em uma nova linha e vai ocupar a 
-largura total do elemento onde ele está contido. Se não estiver contido em nenhuma 
-outra caixa, ele vai **ocupar 100%** da largura do **```<body>```**. O elemento block-level mais conhecido é o **```<div>```** e suas variações semânticas 
-modernas da HTML5, como **```<main>```**, **```<section>```**, **```<aside>```**, etc.
-
-Na lista a seguir, coloquei alguns elementos HTML que são block-level: 
 ```html
-<address> <article> <aside> <blockquote> <canvas> <dd>
-<div> <dl> <dt> <fieldset> <figcaption> <figure>
-<footer> <form> <h1> - <h6> <header> <hr> <li>
-<main> <nav> <noscript> <ol> <p> <pre>
-<section> <table> <tfoot> <ul> <video>
+<address> <article> <aside> <blockquote> <dd> <div>
+<dl> <dt> <fieldset> <figcaption> <figure> <footer>
+<form> <h1> - <h6> <header> <hr> <li> <main>
+<nav> <ol> <p> <pre> <section> <table> <ul>
 ```
 
-* Caixa do tipo **inline-level**: Um elemento do tipo inline-level não vai começar em uma nova linha, e sim no ponto 
-exato onde foram definidos. E a largura dele vai ocupar apenas o tamanho relativo ao 
-seu conteúdo. 
+Alguns elementos de linha:
 
-Abaixo, listei alguns elementos inline-level usados pela HTML: 
 ```html
-<a> <abbr> <acronym> <b> <bdo> <br>
-<button> <cite> <code> <dfn> <em> <i>
+<a> <abbr> <b> <bdo> <br> <button>
+<canvas> <cite> <code> <dfn> <em> <i>
 <img> <input> <kbd> <label> <map> <object>
-<output> <q> <samp> <script> <select> <small>
-<span> <strong> <sub> <textarea> <tt> <var>
+<output> <q> <samp> <select> <small> <span>
+<strong> <sub> <sup> <textarea> <var> <video>
 ```
 
-[Veja mais exemplos sobre o uso de caixas HTML](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/06-caixas).
+A propriedade `display` muda o tipo de qualquer elemento. `display: block` faz um elemento de linha se comportar como bloco. `display: inline-block` mantém o elemento na linha, mas faz ele aceitar largura e altura, que os elementos de linha comuns ignoram. O exemplo da seção [Mesmo HTML, dois visuais](#mesmo-html-dois-visuais) usa `inline-block` para dar a mesma largura a todos os rótulos do formulário.
 
-### Tag HTML `<div>` e Tag HTML `<span>`
+### As tags div e span
 
-As tags `<div>` e `<span>` definem uma divisão ou parte de um documento HTML. Qualquer tipo de conteúdo (elementos HTML) pode ser colocado dentro delas!
+As tags `<div>` e `<span>` agrupam outros elementos e não têm aparência própria. Qualquer conteúdo pode ficar dentro delas, e elas servem de alvo para:
 
-Ambas são usadas como um contêiner para elementos HTML, e podem ser:
-- Estilizados com CSS usando o atributo `class` ou `id`; ou
-- Manipulados com JavaScript.
+- o CSS, por meio dos atributos `class` ou `id`;
+- o JavaScript, que pode manipular o grupo inteiro.
 
-A diferença entre elas é que:
-- A tag `<div>` faz o agrupamento de elementos a nível de bloco.
-- A tag `<span>` faz o agrupamento de elementos a nível de linha.
+A diferença está no tipo de caixa:
 
-Ou seja, se você tem algum conteúdo em texto que precise ser agrupado e/ou destacado, você deve usar a tag `<span>`.
+- A `<div>` é de bloco: agrupa elementos em blocos que ocupam a largura toda.
+- A `<span>` é de linha: agrupa um trecho dentro de uma linha de texto. Para destacar algumas palavras no meio de um parágrafo, use `<span>`.
 
-Veja no exemplo da Figura a seguir, em que a tag `<div>` é usada para estilizar elementos na página HTML:
+No exemplo da Figura 11, duas `<div>` com classes diferentes viram duas caixas com cores, bordas e espaçamentos próprios:
 
-![Figura 11: Box de elemento HTML, exemplificado com a tag <div>](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/CSS/imgens/11.jpeg)
-
-As propriedades `padding`, `margin` e `border` são aplicadas aos quatro lados de um elemento HTML: superior, direita, inferior e esquerdo.
-
-No exemplo da Figura anterior, essas propriedades receberam apenas um valor, que foi aplicado a todos os lados do elemento:
-
+![Figura 11: duas caixas formatadas com a tag div](imgens/11.jpeg)
 
 ```html
 <!DOCTYPE html>
@@ -554,7 +538,7 @@ No exemplo da Figura anterior, essas propriedades receberam apenas um valor, que
          color: white;
          border: 4px solid black;
          margin: 40px;
-         padding: 40px; /* um valor para toda a borda */
+         padding: 40px; /* um valor para os quatro lados */
       }
    </style>
 </head>
@@ -571,143 +555,32 @@ No exemplo da Figura anterior, essas propriedades receberam apenas um valor, que
 </html>
 ```
 
-Contudo, podemos especificar um valor para cada lado do elemento. Detalhamos esse tratamento para `padding` e `margin` a seguir.
+Aqui, `padding`, `margin` e `border` receberam um valor só, aplicado aos quatro lados da caixa (superior, direito, inferior e esquerdo). As seções [Propriedade padding](#propriedade-padding) e [Propriedade margin](#propriedade-margin) mostram como definir um valor para cada lado.
 
----
+### Tags semânticas de agrupamento
 
-### Posicionando elementos
-A propriedade **position** no CSS define como um elemento HTML é posicionado na página. Ela determina o comportamento do elemento em relação ao seu contêiner ou à janela (viewport).
+Antes do HTML5, as únicas tags genéricas de agrupamento eram a `<div>`, de bloco, e a `<span>`, de linha. Elas agrupam elementos, mas não dizem nada sobre o grupo. O HTML5 trouxe as tags semânticas de agrupamento, que funcionam como a `<div>`, mas dizem qual parte da página cada grupo representa. Isso ajuda leitores de tela, sites de busca e quem lê o código. A `<div>` e a `<span>` não ficaram obsoletas: continuam sendo usadas quando nenhuma tag semântica descreve o grupo.
 
-#### Valores principais de `position`:
+As principais:
 
-| Valor      | O que faz                                                                                                                                      |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `static`   | **Padrão**. O elemento é posicionado conforme o fluxo normal do HTML. **Não responde** ao top, right, bottom, left   |
-| `relative` | O elemento permanece no fluxo, mas pode ser deslocado em relação à sua posição original usando top, right, bottom, left.  Também ativa o uso de **z-index** e pode servir como referência para elementos **absolute** filhos             |
-| `absolute` | Remove completamente o elemento do fluxo da página, e os demais se comportam como se ele não existisse. Move o elemento relativamente ao elemento pai com **`position: relative`**, ou ao `<body>` se não houver pai posicionado. Sai do fluxo normal. |
-| `fixed`    | Também remove o elemento do fluxo, mas posiciona-o em relação à janela de visualização (viewport). Fica fixo mesmo quando a página é rolada, ideal para navbars ou botão “voltar ao topo”.                         |
-| `sticky`   | O elemento fica entre `relative` e `fixed`: **rola com a página até um ponto e depois fixa**. Útil para headers que aparecem somente após rolar até certo ponto. Requer que o elemento esteja dentro de um container com overflow apropriado e tenha pelo menos uma das posições definidas.           |
+- `<header>`: cabeçalho do site inteiro, de uma seção ou de um artigo. Costuma reunir títulos (`<h1>` a `<h6>`), logotipo, busca, login e, muitas vezes, o menu de navegação.
+- `<nav>`: área com os links de navegação entre as páginas do site. Pode ficar dentro de um `<header>`.
+- `<main>`: o conteúdo principal da página. Normalmente reúne as seções, os artigos e os conteúdos periféricos.
+- `<section>`: uma seção da página. Segundo a documentação oficial do W3C, "uma seção é um agrupamento temático de conteúdos, tipicamente com um cabeçalho". Pode ter o conteúdo direto no corpo ou dividi-lo em artigos.
+- `<article>`: um conteúdo que faz sentido lido sozinho, sobre um mesmo assunto, como um post de blog ou de fórum ou uma notícia.
+- `<aside>`: conteúdo periférico, que complementa o conteúdo principal de um artigo ou seção. Costuma ficar ao lado do texto ou no meio dele.
+- `<footer>`: rodapé do site, de uma seção ou de um artigo. Traz informações sobre o conteúdo, e não o conteúdo em si: autoria, links extras, mapa do site, documentos relacionados.
 
-* O uso de `top`, `right`, `bottom` e `left` só tem efeito quando o elemento está *posicionado*.
-* A posição `absolute` retira o elemento do fluxo, permitindo sobreposição sem alterar o layout dos outros elementos por estar “fora da estrutura”. 
-* Já o `relative` apenas move visualmente o elemento, mantendo seu espaço original reservado para evitar mudanças drásticas no layout.
-* `fixed` é posicionado em relação à janela, ideal para elementos que devem ficar sempre visíveis (como headers fixos). 
+### Propriedade padding
 
-##### Dicas rápidas
+O `padding` aceita de um a quatro valores. Com quatro, a ordem é a dos ponteiros do relógio, começando por cima: superior, direito, inferior, esquerdo. Com menos valores, os lados que faltam repetem outro lado: o esquerdo copia o direito, o inferior copia o superior, e um valor sozinho vale para os quatro lados.
 
-* Use `relative` para criar contexto ou pequenos deslocamentos sem romper o fluxo.
-* Use `absolute` para sobreposição precisa, respeitando um ancestral posicionado.
-* Use `fixed` para elementos que ficam visíveis durante o scroll.
-* Use `sticky` para “grudar” elementos no scroll sem sair do fluxo inicialmente.
-
----
-
-### Grouping Tags e Semantic Tags 
-A linguagem HTML padrão tinha apenas duas tags de agrupamento genérico: a ```<div>```(elemento agrupador do tipo **block-level**) e a ```<span>``` (elemento agrupador do tipo **inline-level**). No mais, eles agem exatamente da 
-mesma maneira, servindo para juntar vários outros elementos HTML. 
-
-Com o surgimento da HTML5, surgiram as **tags semânticas de agrupamento**. Isso não 
-significa que as ```<div>``` e ```<span>``` (agora chamadas de não-semânticas) deixaram de 
-existir ou ficaram **obsoletas**, mas seu uso agora faz menos sentido, pois temos tags 
-para dividir as partes do nosso documento HTML. 
-
-Vamos compreender a partir de agora os principais agregadores semânticos da HTML5. 
-
-* **Header**: Cria áreas relativas a cabeçalhos. Pode ser o cabeçalho principal de um site ou até 
-mesmo o cabeçalho de uma seção ou artigo. Normalmente inclui títulos `<h1>` - `<h6>`, busca, menu, apresentação, configuração, login
-e subtítulos. **Podem também conter menus de navegação**. 
-
-* **Nav**: Define uma área que possui os **links de navegação** pela 
-estrutura de páginas que vão compor o website. Um 
-```<nav>``` pode estar dentro de um ```<header>```. 
-
-* **Main**: É um agrupador usado para delimitar o **conteúdo principal do nosso site**. Normalmente concentra as 
-*seções*, *artigos* e *conteúdos periféricos*. 
-
-* **Section**: **Cria seções para sua página**. Ela pode conter o conteúdo diretamente no seu corpo ou 
-dividir os conteúdos em artigos com conteúdos específicos. Segundo a documentação 
-oficial da W3C, “uma seção é um agrupamento temático de conteúdos, tipicamente 
-com um cabeçalho”. 
-
-* **Article**: Um artigo é um elemento que **vai conter um conteúdo** que pode ser lido de forma 
-independente e dizem respeito a um mesmo assunto. Podemos usar um ```<article>```
-para delimitar um post de blog ou fórum, uma notícia, etc. 
-
-* **aside**: Delimita um conteúdo periférico e complementar ao conteúdo principal de um artigo ou seção. Normalmente um conteúdo `<aside>` está posicionado ao lado de um determinado texto ou até mesmo no meio dele.
-
-* **footer**: Cria um rodapé para o site inteiro, seção ou artigo. É um conteúdo que não faz parte 
-diretamente do conteúdo nem é um conteúdo periférico (o que caracterizaria um 
-`<aside>`), mas possui informações sobre autoria do conteúdo, links adicionais, mapa 
-do site, documentos relacionados. 
-
----
-
-### Propriedade `padding`
-
-Podemos atribuir valores diferentes para cada lado da **box** do elemento HTML, para o `padding`. Veja os exemplos na tabela e figura a seguir:
-<h3>Propriedade padding</h3>
-<table border="1" cellpadding="6" cellspacing="0">
-  <thead>
-    <tr>
-      <th>Exemplo</th>
-      <th>Descrição</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>
-        <pre><code>div {
-    padding: 25px 50px 75px 100px;
-}</code></pre>
-      </td>
-      <td>
-        <ul style="margin: 0; padding-left: 18px;">
-          <li><strong>padding superior</strong> é de <strong>25px</strong></li>
-          <li><strong>padding direito</strong> é de <strong>50px</strong></li>
-          <li><strong>padding inferior</strong> é de <strong>75px</strong></li>
-          <li><strong>padding esquerdo</strong> é de <strong>100px</strong></li>
-        </ul>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <pre><code>div {
-    padding: 25px 50px 75px;
-}</code></pre>
-      </td>
-      <td>
-        <ul style="margin: 0; padding-left: 18px;">
-          <li><strong>padding superior</strong> é de <strong>25px</strong></li>
-          <li><strong>padding direito e esquerdo</strong> são de <strong>50px</strong></li>
-          <li><strong>padding inferior</strong> é de <strong>75px</strong></li>
-        </ul>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <pre><code>div {
-    padding: 25px 50px;
-}</code></pre>
-      </td>
-      <td>
-        <ul style="margin: 0; padding-left: 18px;">
-          <li><strong>padding superior e inferior</strong> são de <strong>25px</strong></li>
-          <li><strong>padding direito e esquerdo</strong> são de <strong>50px</strong></li>
-        </ul>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <pre><code>div {
-    padding: 25px;
-}</code></pre>
-      </td>
-      <td>
-        <p><strong>padding de todos os lados</strong> são de <strong>25px</strong></p>
-      </td>
-    </tr>
-  </tbody>
-</table>
+| Declaração | Resultado |
+| --- | --- |
+| `padding: 25px 50px 75px 100px;` | superior 25px, direito 50px, inferior 75px, esquerdo 100px |
+| `padding: 25px 50px 75px;` | superior 25px, direito e esquerdo 50px, inferior 75px |
+| `padding: 25px 50px;` | superior e inferior 25px, direito e esquerdo 50px |
+| `padding: 25px;` | 25px nos quatro lados |
 
 ```html
 <!DOCTYPE html>
@@ -728,104 +601,51 @@ Podemos atribuir valores diferentes para cada lado da **box** do elemento HTML, 
 </html>
 ```
 
-![ Figura 12: Exemplos de utilização da propriedade padding](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/CSS/imgens/12.jpeg)
+![Figura 12: padding com um valor diferente para cada lado](imgens/12.jpeg)
 
-Uma alternativa para configurar o `padding` é com suas propriedades específicas para cada lado, que podem ser utilizadas em conjunto ou individualmente:
+Também dá para definir cada lado com uma propriedade própria. Elas podem ser usadas juntas ou sozinhas:
 
 - `padding-top`
 - `padding-right`
 - `padding-bottom`
 - `padding-left`
 
+### Propriedade margin
 
----
+A `margin` segue a mesma regra de um a quatro valores do `padding`:
 
-## Propriedade `margin`
-Podemos atribuir valores diferentes para cada lado da **box** do elemento HTML, para a `margin`. Veja os exemplos nas figuras a seguir:
+| Declaração | Resultado |
+| --- | --- |
+| `margin: 25px 50px 75px 100px;` | superior 25px, direito 50px, inferior 75px, esquerdo 100px |
+| `margin: 25px 50px 75px;` | superior 25px, direito e esquerdo 50px, inferior 75px |
+| `margin: 25px 50px;` | superior e inferior 25px, direito e esquerdo 50px |
+| `margin: 25px;` | 25px nos quatro lados |
 
-<h3>Propriedade margin</h3>
-<table border="1" cellpadding="6" cellspacing="0">
-  <thead>
-    <tr>
-      <th>Exemplo</th>
-      <th>Descrição</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>
-        <pre><code>div {
-    margin: 25px 50px 75px 100px;
-}</code></pre>
-      </td>
-      <td>
-        <ul style="margin: 0; padding-left: 18px;">
-          <li><strong>margin superior</strong> é de <strong>25px</strong></li>
-          <li><strong>margin direito</strong> é de <strong>50px</strong></li>
-          <li><strong>margin inferior</strong> é de <strong>75px</strong></li>
-          <li><strong>margin esquerdo</strong> é de <strong>100px</strong></li>
-        </ul>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <pre><code>div {
-    margin: 25px 50px 75px;
-}</code></pre>
-      </td>
-      <td>
-        <ul style="margin: 0; padding-left: 18px;">
-          <li><strong>margin superior</strong> é de <strong>25px</strong></li>
-          <li><strong>margin direito e esquerdo</strong> são de <strong>50px</strong></li>
-          <li><strong>margin inferior</strong> é de <strong>75px</strong></li>
-        </ul>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <pre><code>div {
-    margin: 25px 50px;
-}</code></pre>
-      </td>
-      <td>
-        <ul style="margin: 0; padding-left: 18px;">
-          <li><strong>margin superior e inferior</strong> são de <strong>25px</strong></li>
-          <li><strong>margin direito e esquerdo</strong> são de <strong>50px</strong></li>
-        </ul>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <pre><code>div {
-    margin: 25px;
-}</code></pre>
-      </td>
-      <td>
-        <p><strong>margin de todos os lados</strong> são de <strong>25px</strong></p>
-      </td>
-    </tr>
-  </tbody>
-</table>
+No exemplo, a linha horizontal (`<hr>`) depois da `div` deixa ver a margem inferior de 75px:
 
 ```html
-border: 1px solid black;
-margin: 25px 50px 75px;
-background-color: lightgreen;
-}
-</style>
-</head>
-<body>
-   <h2>Propriedade Margin</h2>
-   <div>O elemento div tem margin superior = 25px, margin direito e esquerdo = 50px, margin inferior = 75px. </div>
-   <hr>
-</body>
+<!DOCTYPE html>
+<html>
+   <head>
+      <style>
+         div {
+         border: 1px solid black;
+         margin: 25px 50px 75px;
+         background-color: lightgreen;
+         }
+      </style>
+   </head>
+   <body>
+      <h2>Propriedade Margin</h2>
+      <div>O elemento div tem margin superior = 25px, margin direito e esquerdo = 50px, margin inferior = 75px. </div>
+      <hr>
+   </body>
 </html>
 ```
 
-![Figura 13: Exemplos de utilização da propriedade margin](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/CSS/imgens/13.jpeg)
+![Figura 13: margin com valores diferentes para os lados](imgens/13.jpeg)
 
-
-Uma alternativa para configurar a `margin` é com suas propriedades específicas para cada lado, que podem ser utilizadas em conjunto ou individualmente:
+Cada lado também tem a sua propriedade:
 
 - `margin-top`
 - `margin-right`
@@ -834,14 +654,59 @@ Uma alternativa para configurar a `margin` é com suas propriedades específicas
 
 ---
 
-## variáveis no CSS
+## Posicionamento
 
-Também chamadas de **Custom Properties** (propriedades personalizadas), as variáveis no CSS permitem **armazenar valores reutilizáveis**, como cores, tamanhos, fontes etc., que podem ser usados em vários lugares do seu CSS. Se você precisar mudar algo depois, **basta alterar o valor da variável em um único lugar.**
+A propriedade `position` define como um elemento é posicionado na página: seguindo o fluxo normal do HTML, um elemento depois do outro, ou fora dele, em relação a outro elemento ou à janela do navegador. As propriedades `top`, `right`, `bottom` e `left` dizem para onde mover o elemento, e só funcionam quando `position` tem um valor diferente de `static`.
 
-[Veja alguns exemplos](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/07-vari%C3%A1veis).
+| Valor | Como o elemento se comporta | Uso típico |
+| --- | --- | --- |
+| `static` | O padrão. Segue o fluxo normal e ignora `top`, `right`, `bottom` e `left`. | Quase todos os elementos |
+| `relative` | Continua no fluxo, com o espaço original reservado, mas pode ser deslocado em relação à posição em que estaria. Também passa a aceitar `z-index` (a ordem de empilhamento) e serve de referência para filhos com `absolute`. | Pequenos ajustes e referência para elementos `absolute` |
+| `absolute` | Sai do fluxo: os outros elementos se comportam como se ele não existisse. É posicionado em relação ao ancestral posicionado mais próximo, isto é, o primeiro elemento acima dele com `position` diferente de `static`. Se não houver nenhum, a referência é a própria página. | Sobrepor um elemento a outro com precisão |
+| `fixed` | Também sai do fluxo, mas é posicionado em relação à janela do navegador e fica parado mesmo quando a página rola. | Barras de menu fixas, botão "voltar ao topo" |
+| `sticky` | Rola com a página até atingir a posição definida e então gruda ali. Precisa de pelo menos uma das propriedades `top`, `right`, `bottom` ou `left` (em geral, `top: 0`) e pode não funcionar se algum elemento acima dele tiver `overflow: hidden`. | Cabeçalhos que acompanham a rolagem |
 
-### Definindo uma variável:
-As variáveis são sempre definidas com **dois hífens (`--`)** e geralmente dentro do seletor `:root` para que fiquem disponíveis globalmente:
+No exemplo, o selo "Novo" vai para o canto superior direito do cartão. O cartão tem `position: relative` e por isso é o ancestral posicionado mais próximo do selo. Sem essa declaração, o selo iria para o canto superior direito da página.
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+   <style>
+      .cartao {
+         position: relative;
+         width: 200px;
+         height: 100px;
+         border: 1px solid black;
+      }
+      .selo {
+         position: absolute;
+         top: 0;
+         right: 0;
+         background-color: gold;
+      }
+   </style>
+</head>
+<body>
+   <div class="cartao">
+      Cartão
+      <span class="selo">Novo</span>
+   </div>
+</body>
+</html>
+```
+
+[Mais exemplos de posicionamento](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Udemy/Desenvolvedor%20web%20completo/03-posicionamento).
+
+---
+
+## Variáveis CSS
+
+As variáveis CSS, também chamadas de propriedades personalizadas (*custom properties*), guardam valores que se repetem no CSS, como cores, tamanhos e fontes. Se o valor mudar, você altera a variável num lugar só, e a mudança vale para todas as regras que a usam.
+
+### Como criar uma variável
+
+O nome da variável sempre começa com dois hífens (`--`). Em geral, as variáveis ficam no seletor `:root`, que escolhe o elemento raiz da página (o `<html>`); assim, valem para a página inteira:
 
 ```css
 :root {
@@ -850,9 +715,9 @@ As variáveis são sempre definidas com **dois hífens (`--`)** e geralmente den
 }
 ```
 
-### Usando a variável:
+### Como usar uma variável
 
-Use a função `var()` para aplicar o valor da variável:
+A função `var()` aplica o valor da variável:
 
 ```css
 body {
@@ -861,7 +726,7 @@ body {
 }
 ```
 
-#### Exemplo completo
+Um exemplo com três variáveis:
 
 ```css
 :root {
@@ -877,92 +742,40 @@ body {
 }
 ```
 
-Se você quiser mudar o tema, basta mudar os valores no `:root`.
+Para trocar o tema dessa página, basta mudar os valores no `:root`.
 
-#### Valor padrão (fallback)
+### Valor padrão
 
-Você pode definir um **valor padrão** se a variável não estiver definida:
+A função `var()` aceita um segundo valor, usado quando a variável não existe:
 
 ```css
 color: var(--cor-secundaria, blue);
 ```
 
-Se `--cor-secundaria` não existir, será usado o `blue`.
+Se `--cor-secundaria` não estiver definida, a cor será `blue`.
 
-#### Compatibilidade
+### Compatibilidade
 
-As variáveis CSS funcionam bem na maioria dos navegadores modernos (Chrome, Firefox, Edge, Safari). Não funcionam no **Internet Explorer**.
+As variáveis CSS funcionam em todos os navegadores atuais (Chrome, Firefox, Edge, Safari). O único que não as reconhecia era o Internet Explorer, aposentado pela Microsoft em 2022.
 
-## CSS para texto
+[Mais exemplos de variáveis](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/07-vari%C3%A1veis).
 
-Existem várias propriedades CSS para formatar um texto. Veja alguns exemplos na imagem a seguir:
+---
 
-<h3>Formatando texto</h3>
-<table border="1" cellpadding="6" cellspacing="0">
-  <thead>
-    <tr>
-      <th>Exemplo</th>
-      <th>Descrição</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>
-        <pre><code>h1 {
-  background-color: black;
-  color: white;
-}</code></pre>
-      </td>
-      <td>
-        <ul style="margin: 0; padding-left: 18px;">
-          <li><strong>background-color</strong>: cor de fundo do elemento</li>
-          <li><strong>color</strong>: cor do texto</li>
-        </ul>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <pre><code>h2 {
-  text-align: left;
-}</code></pre>
-      </td>
-      <td>
-        <p><strong>text-align</strong>: alinhamento horizontal de um texto. Pode assumir os valores: <em>center</em>, <em>right</em>, <em>left</em> ou <em>justify</em>.</p>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <pre><code>h3 {
-  text-decoration: underline;
-}</code></pre>
-      </td>
-      <td>
-        <p><strong>text-decoration</strong>: adiciona uma linha de decoração ao texto. Pode assumir os valores: <em>overline</em>, <em>line-through</em> ou <em>underline</em>.</p>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <pre><code>p {
-  text-transform: uppercase;
-}</code></pre>
-      </td>
-      <td>
-        <p><strong>text-transform</strong>: especifica letras maiúsculas e minúsculas em um texto. Pode assumir os valores: <em>uppercase</em>, <em>lowercase</em> ou <em>capitalize</em>.</p>
-      </td>
-    </tr>
-    <tr>
-      <td>
-        <pre><code>p {
-  font-family: Arial, Helvetica, sans-serif;
-}</code></pre>
-      </td>
-      <td>
-        <p><strong>font-family</strong>: especifica a fonte de um texto. Pode assumir os valores: <em>Arial</em>, <em>Helvetica</em>, <em>“Lucida Console”</em>, etc. Deve conter várias fontes para garantir compatibilidade entre diferentes navegadores.</p>
-      </td>
-    </tr>
-  </tbody>
-</table>
+## Formatação de texto
 
+Estas são as propriedades mais usadas para formatar texto:
+
+| Propriedade | O que faz | Valores comuns |
+| --- | --- | --- |
+| `color` | Cor do texto | Nome (`white`), hexadecimal (`#3d5c5c`) ou `rgb(17, 128, 35)` |
+| `background-color` | Cor de fundo do elemento | Os mesmos de `color` |
+| `text-align` | Alinhamento horizontal do texto | `left`, `center`, `right`, `justify` |
+| `text-decoration` | Linha de decoração no texto | `underline` (embaixo), `overline` (em cima), `line-through` (riscado), `none` (nenhuma) |
+| `text-transform` | Maiúsculas e minúsculas | `uppercase` (tudo maiúsculo), `lowercase` (tudo minúsculo), `capitalize` (inicial maiúscula) |
+| `font-family` | Fonte do texto | Uma lista, como `Arial, Helvetica, sans-serif` |
+
+Em `font-family`, escreva várias fontes separadas por vírgula. O navegador usa a primeira que estiver instalada no computador do usuário. A última da lista costuma ser uma família genérica (`serif`, `sans-serif` ou `monospace`), que sempre existe. Nomes com espaço vão entre aspas, como `"Lucida Console"`.
 
 ```html
 <!DOCTYPE html>
@@ -990,13 +803,21 @@ Existem várias propriedades CSS para formatar um texto. Veja alguns exemplos na
 </html>
 ```
 
-![Figura 14: Exemplos de utilização da formatação para texto](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/CSS/imgens/14.jpeg)
+A regra `body` dá fundo cinza e texto azul à página toda. O parágrafo com a classe `p1` troca essas cores e ganha fonte monoespaçada, letras maiúsculas e duas linhas, uma acima e outra abaixo do texto. O outro parágrafo não tem regra própria e herda o azul do `body`.
+
+![Figura 14: formatação de texto](imgens/14.jpeg)
+
+Mais exemplos no repositório:
+
+- [Cores](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/02-cores)
+- [Tipografia e fontes](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/03-tipografia%28fontes%29)
+- [Alinhamento](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/04-alinhamento)
 
 ---
 
-## CSS para tabela
+## Tabelas
 
-Existem várias propriedades CSS para formatar uma tabela. Veja alguns exemplos na imagem a seguir:
+O exemplo formata uma tabela de clientes. Todas as regras começam pelo id `clientes`, então só essa tabela é afetada, e as tags da tabela (`<tr>`, `<th>`, `<td>`) não têm nenhum estilo no HTML. Para mudar o visual, basta editar o CSS.
 
 ```html
 <!DOCTYPE html>
@@ -1056,26 +877,25 @@ Existem várias propriedades CSS para formatar uma tabela. Veja alguns exemplos 
 </html>
 ```
 
-Observe alguns pontos importantes nesta formatação:
-1. O identificador id="clientes" identifica a tabela que queremos formatar.
-2. Os seletores do identificador (#clientes td, #clientes tr:hover, ...) podem
-receber formatações exclusivas.
-3. As linhas pares (#clientes tr:nth-child(even)) também recebem formatação
-exclusiva.
-4. As demais tags de tabela (<tr>, <td>, etc.) não têm propriedade interna formatada.
-Assim, podemos mudar totalmente a personalização da tabela, apenas editando o CSS.
+O que cada regra faz:
 
-![Figura 15: Exemplos de formatação de tabela](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/CSS/imgens/15.jpeg)
+- `border-collapse: collapse` junta as bordas de células vizinhas numa linha só. Sem essa declaração, cada célula tem a própria borda, e as linhas aparecem duplas.
+- `#clientes td, #clientes th` agrupa dois [seletores de combinação](#seletores-de-combinação): as células de dados e as de cabeçalho dentro da tabela `clientes`.
+- `tr:nth-child(even)` é uma pseudoclasse que escolhe as linhas pares (*even*, em inglês; `odd` escolhe as ímpares). Pintar uma linha sim, outra não facilita a leitura.
+- `tr:hover` destaca a linha que está com o mouse em cima.
+
+![Figura 15: tabela formatada com CSS](imgens/15.jpeg)
 
 ---
 
-## CSS para formulário
+## Formulários
 
-Existem várias propriedades CSS para formatar um formulário. Veja alguns exemplos na imagem a seguir:
+O CSS deixa os campos de formulário mais legíveis e fáceis de usar. O exemplo usa o seletor de atributo, que escolhe elementos pelo valor de um atributo: `input[type=text]` escolhe só os `<input>` do tipo texto, e `input[type=submit]`, só o botão de envio.
 
 ```html
 <!DOCTYPE html>
 <html>
+<head>
 <style>
 input[type=text], select {
   width: 100%;
@@ -1106,6 +926,7 @@ div {
   padding: 20px;
 }
 </style>
+</head>
 <body>
 <h3>Usando CSS em Formulário</h3>
 <div>
@@ -1129,28 +950,100 @@ div {
 </html>
 ```
 
- Observe que o CSS foi aplicado ao seletor input e seus tipos e pseudo-classes
+O que este exemplo traz de novo:
 
-![Figura 16: Exemplos de formatação de formulário](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/CSS/imgens/16.jpeg)
+- `box-sizing: border-box` faz a largura de 100% incluir o preenchimento e a borda, como explicado em [Box model](#box-model-a-caixa-de-cada-elemento). Sem isso, os campos ficariam mais largos que a caixa cinza.
+- `border-radius` arredonda os cantos da caixa.
+- `cursor: pointer` mostra a mãozinha quando o mouse passa sobre o botão.
+- `input[type=submit]:hover` junta um seletor de atributo e uma pseudoclasse: muda a cor do botão quando o mouse está sobre ele.
 
----
+O arquivo `action_page.php`, indicado no `action`, não faz parte do exemplo: ao clicar em Enviar, o navegador mostra uma página de erro. O exemplo serve para mostrar o visual do formulário, e não o envio.
 
-### Layout flexível: basta alterar o CSS
+![Figura 16: formulário formatado com CSS](imgens/16.jpeg)
 
-Observe que o CSS foi aplicado ao seletor `input` e seus tipos e pseudoclasses.
+[Mais exemplos de formulários com CSS](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Udemy/Desenvolvimento%20Web%20Completo%202022/03-formul%C3%A1rios).
 
-Vamos verificar na prática como facilitar a alteração de layout de uma página HTML. Para isso, basta alterar apenas o CSS, portanto, o HTML deve ser utilizado apenas para estruturar os elementos no documento. Toda formatação será feita com CSS externo – também para facilitar a manutenção e reutilização de código –, de modo a estilizar os elementos HTML ou as classes (atributo `class`) definidas no HTML.
+### Mesmo HTML, dois visuais
 
-Veja o exemplo na Figura a seguir:
+Quando toda a formatação fica num CSS externo, dá para trocar o visual inteiro de uma página sem mexer no HTML. O HTML só estrutura os elementos e marca com o atributo `class` os grupos que o CSS vai estilizar (`formulario`, `campo` e `tag`). As Figuras 17 e 18 mostram o mesmo formulário com dois arquivos CSS diferentes:
 
-![Figura 17: Mesmo formulário HTML com 2 formatações diferentes de CSS](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/CSS/imgens/17.jpeg)
+![Figura 17: formulário com o primeiro arquivo CSS](imgens/17.jpeg)
 
-![Figura 17: Mesmo formulário HTML com 2 formatações diferentes de CSS](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/CSS/imgens/18.jpeg)
+![Figura 18: o mesmo formulário com o segundo arquivo CSS](imgens/18.jpeg)
 
-Arquivo: form_action.html:
+O exemplo tem duas páginas e dois arquivos de estilo:
+
+```text
+formulario/
+├── form.html          ← o formulário
+├── form_action.html   ← a página aberta depois do envio
+└── css/
+    ├── styleForm1.css ← visual da Figura 17
+    └── styleForm2.css ← visual da Figura 18
+```
+
+As duas páginas começam ligadas ao `styleForm1.css`. Para ver o outro visual, troque, nas duas, o `href` do `<link>` de `css/styleForm1.css` para `css/styleForm2.css`.
+
+Ao clicar em Enviar, o navegador abre a página do `action`, `form_action.html`. Como o formulário não define o `method`, o envio usa GET, e os dados aparecem no fim da URL. Todos os campos têm o atributo `required`: o navegador não envia o formulário enquanto algum deles estiver vazio.
+
+Arquivo `form.html`:
+
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styleForm1.css">
+    <title>Formulário com CSS</title>
+</head>
+
+<body>
+    <div class="formulario">
+        <h2>Formatação de Formulário</h2>
+        <form action="form_action.html">
+            <div class="campo">
+                <span class="tag"><label for="nome">Nome:</label></span>
+                <input type="text" id="nome" name="nome" placeholder="Seu nome.." required>
+            </div>
+            <div class="campo">
+                <span class="tag"><label for="s_nome">Sobrenome:</label></span>
+                <input type="text" id="s_nome" name="s_nome" placeholder="Seu sobrenome.." required>
+            </div>
+            <div class="campo">
+                <span class="tag"><label for="pais">País:</label></span>
+                <select id="pais" name="pais" required>
+                    <option value="" disabled selected>Seu país.. </option>
+                    <option value="brasil">Brasil</option>
+                    <option value="eua">EUA</option>
+                    <option value="argentina">Argentina</option>
+                    <option value="outro">Outro</option>
+                </select>
+            </div>
+            <div class="campo">
+                <span class="tag"><label for="email">E-mail:</label></span>
+                <input type="email" id="email" name="email" placeholder="nome@email.com" required>
+            </div>
+            <div class="campo">
+                <span class="tag"><label for="senha">Senha:</label></span>
+                <input type="password" id="senha" name="senha" placeholder="Sua senha..." required>
+            </div>
+            <div class="campo">
+                <input type="submit" value="Enviar">
+            </div>
+        </form>
+    </div>
+
+</body>
+
+</html>
+```
+
+Arquivo `form_action.html`:
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1168,58 +1061,8 @@ Arquivo: form_action.html:
 </html>
 ```
 
-Arquivo: form.html:
-```html
-<!DOCTYPE html>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/styleForm1.css">
-    <title>Formulário com CSS</title>
-</head>
+Arquivo `css/styleForm1.css` (Figura 17):
 
-<body>
-    <div class="formulario">
-        <h2>Formatação de Formulário</h2>
-        <form action="form_action.html">
-            <div class="campo">
-                <span class="tag"><label for="nome">Nome:</label></span>
-                <input type="text" id="nome" name="nome" placeholder="Seu nome.." required>
-            </div>
-            <div class="campo">
-                <span class="tag"><label for="s_name">Sobrenome:</label></span>
-                <input type="text" id="s_nome" name="s_nome" placeholder="Seu sobrenome.." required>
-            </div>
-            <div class="campo">
-                <span class="tag"><label for="pais">País:</label></span>
-                <select id="pais" name="pais" required>
-                    <option value="" disabled selected>Seu país.. </option>
-                    <option value="brasil">Brasil</option>
-                    <option value="eua">EUA</option>
-                    <option value="argentina">Argentina</option>
-                    <option value="outro">Outro</option>
-                </select>
-            </div>
-            <div class="campo">
-                <span class="tag"><label for="email">E-mail:</label></span>
-                <input type="e-mail" id="email" name="email" placeholder="nome@email.com" required>
-            </div>
-            <div class="campo">
-                <span class="tag"><label for="pwd">Senha:</label></span>
-                <input type="password" id="senha" name="senha" placeholder="Sua senha..." required>
-            </div>
-            <div class="campo">
-                <input type="submit" value="Enviar">
-            </div>
-        </form>
-    </div>
-
-</body>
-
-</html>
-```
-
-Arquivo css:
 ```css
 * {
     margin: 2px;
@@ -1269,7 +1112,8 @@ input[type=submit] {
 }
 ```
 
-Arquivo 2 css:
+Arquivo `css/styleForm2.css` (Figura 18):
+
 ```css
 * {
     margin: 2px;
@@ -1335,5 +1179,21 @@ input[type=submit] {
     border-radius: 20px;
 }
 ```
+
+Os dois arquivos estilizam as mesmas classes (`formulario`, `campo` e `tag`). O segundo também tem regras para `input` e `select`, que trocam a caixa dos campos por uma linha embaixo deles. O resto da diferença está nos valores: cores, fonte, cantos arredondados (`border-radius`) e o espaçamento entre as letras do botão (`letter-spacing`).
+
 ---
 
+## Outros temas com exemplos no repositório
+
+Estes temas ainda não têm texto nesta apostila, mas têm exemplos prontos nas pastas do repositório:
+
+- [Responsividade](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/08-responsividade): a capacidade de a página se adaptar ao tamanho e ao formato da tela.
+- [Media queries](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/10-mediaquery): regras que só valem em certas condições, como uma largura mínima de tela. Inclui um menu responsivo e uma tela de login.
+- [Imagens de fundo](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Curso_em_V%C3%ADdeo/09-imagens-fundo): imagem atrás do conteúdo, com posicionamento e centralização.
+- [Layout em colunas](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Udemy/Desenvolvedor%20web%20completo/02-colunas): página em três colunas, montada com `float`.
+- [Overflow](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Udemy/Desenvolvedor%20web%20completo/04-overflow): o que fazer com o conteúdo que não cabe na caixa.
+- [Normalize](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Udemy/Desenvolvimento%20Web%20Completo%202022/04-normalize): um CSS que elimina as diferenças de exibição entre navegadores.
+- [Animação](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Udemy/Desenvolvimento%20Web%20Completo%202022/06-anima%C3%A7%C3%A3o): animações com `@keyframes`.
+- [Flexbox](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Udemy/Desenvolvimento%20Web%20Completo%202022/07-flexbox): layout que distribui os elementos em linha ou em coluna.
+- [Bootstrap 4](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/CSS/material_didatico/Udemy/Desenvolvimento%20Web%20Completo%202022/BOOTSTRAP-4): biblioteca de componentes prontos, em 20 lições, do texto ao carrossel.

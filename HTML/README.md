@@ -1,60 +1,74 @@
-# HTML
+# Apostila de HTML
 
-O HTML é a linguagem fundamental para construção de um site. Ela está presente em qualquer site ou sistema baseado na web. Vamos conhecer um pouquinho mais sobre ele? Veja a seguir os seus pontos de destaque.
+Anotações de estudo sobre HTML, a linguagem que organiza o conteúdo das páginas web. O texto foi escrito para quem está começando: parte da estrutura de um documento e chega aos formulários e ao envio de dados com GET e POST. Os temas vêm com exemplos para copiar, salvar e abrir no navegador, e a maioria das seções termina com um link para a pasta do repositório que tem mais exemplos do mesmo tema.
 
-A internet, criada pelo cientista britânico Tim Berners-Lee, é uma grande rede que conecta computadores do mundo inteiro. A conexão global entre computadores permitiu o compartilhamento de documentos que ganharam uma nova forma de organização, conhecida como hipertexto. A principal característica de um hipertexto é que ele tem uma leitura não linear, pois possui ligações, ou links, com outros textos, imagens, vídeos e áudios.
+## Índice
 
-A conexão global possibilita o desenvolvimento de sistemas distribuídos, em uma estrutura conhecida como modelo cliente-servidor.
-
-* Não é linguagem de programação, pois não conseguimos realizar comandos condicionais (if/else), laços de repetição (for/while) ou funções, por exemplo.
-* É uma linguagem de marcação (Hypertext Markup Language = HTML) para documentos do tipo hipertexto, como são as páginas web que visualizamos em navegadores, ou browsers.
-* Um hipertexto, por sua vez, é um texto de leitura não linear, pois podemos acessar diferentes partes do documento por meio de links para outros textos ou documentos, além de incluir imagens, gráficos, vídeos, animações e áudios nesse tipo de documento.
-* No contexto do hipertexto, o HTML foi desenvolvido para estruturar o layout de um documento, ou seja, estruturar os elementos visuais de um documento, organizando como textos, imagens, áudios, vídeos etc. serão apresentados ao usuário de um site ou sistema web.
-* Por fim, é o navegador que interpreta o HTML e renderiza seus elementos (ou exibe conteúdos visuais) na tela do usuário. Em resumo, o navegador transforma o código HTML em uma exibição visual estruturada, para interagir com o usuário do site ou aplicação web.
-
-Neste documento falará sobre a linguagem HTML, apresentando suas marcações, ou tags, e como utilizá-las para criar diferentes tipos de estruturação de documentos web, com formatação de textos e imagens, criação de links, tabelas, listas e formulários.
-
-**Em resumo: HTML**
-
-* Pesquise mais sobre os temas a seguir.
-* Não é linguagem de programação.
-* É linguagem de marcação (tag) para estruturar hipertexto.
-* É interpretada e renderizada em um navegador web.
+- [O que é HTML](#o-que-é-html)
+- [Como testar os exemplos](#como-testar-os-exemplos)
+- [Estrutura do documento](#estrutura-do-documento)
+- [Comentários](#comentários)
+- [Títulos](#títulos)
+- [Imagens](#imagens)
+- [Links](#links)
+- [Listas](#listas)
+- [Tabelas](#tabelas)
+- [Formatação de texto](#formatação-de-texto)
+- [Formulários](#formulários)
+  - [Atributos da tag form](#atributos-da-tag-form)
+  - [Tipos de campo input](#tipos-de-campo-input)
+  - [Envio dos dados: GET e POST](#envio-dos-dados-get-e-post)
 
 ---
 
-## COMENTÁRIOS NOS CÓDIGO HTML, CSS E JAVASCRIPT
+## O que é HTML
 
-Comentários servem para explicar um código, sem interferir na codificação propriamente dita, pois não são interpretados como comandos ou palavras reservadas da linguagem.
+HTML (*HyperText Markup Language*, ou linguagem de marcação de hipertexto) é a linguagem que estrutura as páginas web. Ela diz ao navegador o que é cada parte do conteúdo: um título, um parágrafo, uma imagem, uma lista, uma tabela, um formulário. A aparência (cores, fontes, espaçamentos) fica por conta do CSS, assunto da [apostila de CSS](../CSS/README.md).
 
-* No HTML, comentários ficam delimitados pelos caracteres: `<!--` e `-->`.
-* No CSS e no JavaScript, os comentários são delimitados pelos caracteres: `/*` e `*/`.
+Hipertexto é um texto de leitura não linear. Em vez de seguir do começo ao fim, o leitor salta para outros textos, imagens, vídeos e áudios por meio de links. A web (*World Wide Web*), proposta pelo cientista britânico Tim Berners-Lee em 1989, é um enorme conjunto de hipertextos ligados entre si. Ela funciona sobre a internet, a rede que conecta computadores do mundo inteiro, no modelo cliente-servidor: o navegador (o cliente) pede uma página, e o computador que guarda essa página (o servidor) a envia de volta.
 
-## Estrutura do documento HTML
+O que define o HTML:
 
-Um documento HTML é basicamente um arquivo texto, com elementos que são marcados utilizando tags (tag = etiquetas).
+- Não é uma linguagem de programação. Não tem condicionais (*if/else*), laços de repetição (*for/while*) nem funções: só marca o conteúdo.
+- É uma linguagem de marcação. Cada trecho do conteúdo fica entre marcações chamadas *tags* (etiquetas, em inglês), que indicam o papel daquele trecho.
+- Quem interpreta o HTML é o navegador. Ele lê o código e renderiza a página, isto é, transforma as tags no que aparece na tela.
 
-**Tags**
+---
 
-As tags são delimitadas com os sinais `<` e `>`. Entre esses sinais, está o nome da tag, que é uma palavra reservada, para indicar um elemento HTML.
+## Como testar os exemplos
 
-Logo, um elemento HTML é apresentado com uma tag de abertura e uma tag de fechamento, como exibido na Figura a seguir.
+Um documento HTML é um arquivo de texto com extensão `.html`, então qualquer editor de texto serve, até o Bloco de Notas. Ainda assim, compensa usar um ambiente de desenvolvimento (IDE, do inglês *Integrated Development Environment*): ele colore o código, completa as tags, aponta erros e serve também para as linguagens que costumam vir depois, como JavaScript, PHP e SQL. A recomendação desta apostila é o [Visual Studio Code](https://code.visualstudio.com/download), gratuito.
 
-![1](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/HTML/imagens/1.jpeg)
+Para testar um exemplo:
+
+1. Crie uma pasta para os testes e abra essa pasta no VS Code (menu **File > Open Folder**).
+2. Crie um arquivo com extensão `.html`, por exemplo `teste.html`, e cole nele o código do exemplo.
+3. Salve o arquivo e abra-o no navegador com dois cliques. A página deve aparecer como na figura da seção.
+4. Para ver o efeito de uma mudança, altere o código, salve e recarregue a página no navegador (tecla **F5**).
+
+Para ficarem curtos, alguns exemplos não têm o `<head>`. Se os acentos aparecerem trocados na tela (`Ã©` no lugar de `é`, por exemplo), acrescente o `<head>` com a linha `<meta charset="UTF-8">`, explicada na seção seguinte.
+
+---
+
+## Estrutura do documento
+
+Um documento HTML é formado por elementos. Cada elemento começa com uma tag de abertura e termina com uma tag de fechamento, e o conteúdo fica entre as duas. As tags são escritas entre os sinais `<` e `>`, e a de fechamento leva uma barra antes do nome: `<p>` abre um parágrafo e `</p>` o fecha.
+
+![Figura 1: elemento HTML](imagens/1.jpeg)
 
 > **Figura 1:** Elemento HTML.
 
-A Figura a seguir, apresenta a estrutura fundamental de um documento HTML, que nada mais é do que um arquivo texto com extensão `.html`, em que encontramos tags de organização.
+Todo documento HTML segue a mesma estrutura básica, mostrada na Figura 2.
 
-![2](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/HTML/imagens/2.jpeg)
+![Figura 2: estrutura fundamental de um documento HTML](imagens/2.jpeg)
 
 > **Figura 2:** Estrutura fundamental de um documento HTML.
 
-Vamos comentar as tags iniciais da Figura apresentada:
+O código a seguir é um documento completo com essa estrutura:
 
 ```html
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
   <head>
     <meta charset="UTF-8">
     <title>Minha primeira página HTML</title>
@@ -67,31 +81,44 @@ Vamos comentar as tags iniciais da Figura apresentada:
 </html>
 ```
 
-* `<!DOCTYPE html>`: o Document Type Definition (DTD, ou simplesmente Doctype) é uma tag que informa ao navegador qual é o tipo do documento em questão, e deve ser declarado antes da tag `<html>`.
-* `<html>` e `</html>`: respectivamente, abertura e fechamento do documento HTML; são tags que abrangem todas as demais tags do documento.
-* `<head>` e `</head>`: respectivamente, abertura e fechamento da seção de cabeçalho do documento HTML. A seção cabeçalho deve ser declarada após a tag `<html>`.
-* `<meta charset="utf-8">`: a tag de metadados indica informações a respeito da página e do conteúdo nela publicado no navegador, sendo invisíveis para os usuários. Todos os metadados ficam contidos dentro da seção de cabeçalho, delimitada pelas tags `<head>` e `</head>`. A metatag `charset` é usada para indicar o conjunto de caracteres que nossa página está utilizando. No caso, indicamos uma codificação de caracteres do tipo `utf-8`: ou UCS Transformation Format 8, a mais comum da web.
-* `<title>` e `</title>`: define o título da página, que é exibido na barra de título dos navegadores. Também é usada pelas ferramentas de busca da internet, para indexar e encontrar páginas web. São tags de metadados, logo ficam contidos nas tags `<head>` e `</head>`.
-* `<body>` e `</body>`: respectivamente, abertura e fechamento do corpo do documento HTML; a tag `</body>` deve ser declarada imediatamente antes da tag de fechamento de documento `</html>`.
-* `<p>` e `</p>`: respectivamente, abertura e fechamento de um parágrafo no documento HTML.
+O que cada parte faz:
 
-[Veja mais exemplos](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/1-sintaxe).
-[Como usar emoji](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/3-emoji).
-[Como usar iFrame](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/10-Iframe).
+- `<!DOCTYPE html>`: a declaração do tipo de documento (*doctype*). Avisa ao navegador que o arquivo usa HTML5. Fica na primeira linha, antes de tudo.
+- `<html>` e `</html>`: abrem e fecham o documento; todas as outras tags ficam entre elas. O `lang="pt-br"`, que não aparece na Figura 2, é um atributo: uma informação extra escrita dentro da tag de abertura, no formato `nome="valor"`. Este informa o idioma da página e ajuda leitores de tela e tradutores automáticos.
+- `<head>` e `</head>`: delimitam o cabeçalho do documento, que guarda informações sobre a página e não aparece no corpo dela. Vem logo depois de `<html>`.
+- `<meta charset="UTF-8">`: uma tag de metadados, ou seja, de informações sobre a página, invisíveis para quem a visita. Esta indica a codificação de caracteres do arquivo. A UTF-8 (*UCS Transformation Format 8*) é a mais usada na web e mostra corretamente acentos e cedilha. Os metadados ficam sempre dentro do `<head>`.
+- `<title>` e `</title>`: o título da página, que aparece na aba do navegador e é usado pelos sites de busca para indexar a página. Também fica dentro do `<head>`.
+- `<body>` e `</body>`: delimitam o corpo do documento, com tudo o que aparece na tela. O `</body>` vem logo antes do `</html>`.
+- `<h1>` e `<p>`: um título e dois parágrafos, o conteúdo propriamente dito. As próximas seções apresentam esses e outros elementos.
 
----
+Mais exemplos no repositório:
 
-# HTML básico
-
-Utilizando o ambiente de desenvolvimento VS Code para criar páginas HTML
-
-Como acabamos de mencionar, um documento HTML é um arquivo-texto, que pode ser criado em qualquer editor básico de texto, como Microsoft Notepad. Contudo, para desenvolver uma aplicação web, precisamos trabalhar várias linguagens, como JavaScript, PHP e SQL, além do HTML e CSS. Com um ambiente de desenvolvimento (IDE, do inglês Integrated Development Environment), temos ajuda para escrever, atualizar e depurar códigos, dentre outras facilidades. Então, fica a dica: vamos trabalhar desde já com um ambiente de desenvolvimento para codificar nossas primeiras páginas HTML! O indicado é VS Code, da Microsoft.
+- [Sintaxe básica](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/1-sintaxe)
+- [Emojis](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/3-emoji)
+- [iframe, o elemento que mostra outra página dentro da página atual](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/10-Iframe)
 
 ---
 
-## HTML headings
+## Comentários
 
-Headings são elementos HTML para cabeçalhos. Eles são definidos com as tags `<h1>` ao `<h6>`. Sendo que o `<h1>` define o cabeçalho de maior nível, ou mais importante, e o `<h6>` define o cabeçalho de menor nível, ou o menos importante.
+Comentários explicam o código sem interferir nele: o navegador os ignora. Cada linguagem tem os próprios delimitadores:
+
+- No HTML, o comentário fica entre `<!--` e `-->`.
+- No CSS, entre `/*` e `*/`.
+- No JavaScript, entre `/*` e `*/` quando ocupa várias linhas, ou depois de `//` até o fim da linha.
+
+```html
+<!-- Este comentário não aparece na página -->
+<p>Este parágrafo aparece.</p>
+```
+
+O exemplo da seção [Tabelas](#tabelas) usa comentários de HTML e de CSS no mesmo arquivo.
+
+---
+
+## Títulos
+
+Os títulos (*headings*) vão de `<h1>` a `<h6>`. O `<h1>` é o título de nível mais alto, o mais importante da página, e o `<h6>` é o de nível mais baixo. O navegador mostra cada nível com uma fonte menor que a do anterior.
 
 ```html
 <!DOCTYPE html>
@@ -107,21 +134,27 @@ Headings são elementos HTML para cabeçalhos. Eles são definidos com as tags `
 </html>
 ```
 
-![Figura 3: HTML headings](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/HTML/imagens/3.jpeg)
+![Figura 3: títulos de h1 a h6 no navegador](imagens/3.jpeg)
 
-> **Figura 3:** HTML headings.
+> **Figura 3:** Títulos de `<h1>` a `<h6>`.
 
-[Veja mais exemplos](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/4-T%C3%ADtulos).
+[Mais exemplos de títulos](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/4-T%C3%ADtulos).
 
 ---
 
-## HTML imagens
+## Imagens
 
-As imagens podem melhorar o design e a aparência de uma página da web. Elas são apresentadas em um documento web com a tag `<img>` e possuem alguns atributos, como exemplificado a seguir.
+A tag `<img>` insere uma imagem na página. Ela não tem tag de fechamento: tudo o que precisa vai nos atributos.
 
-![Figura 4: HTML imagem: formato](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/HTML/imagens/4.jpeg)
+- `src`: o caminho do arquivo da imagem.
+- `alt`: um texto alternativo que descreve a imagem. Aparece no lugar dela quando o arquivo não carrega e é lido em voz alta pelos leitores de tela, usados por pessoas cegas ou com baixa visão.
+- `width` e `height`: a largura e a altura da imagem, em pixels.
 
-> **Figura 4:** HTML imagem: formato.
+![Figura 4: atributos da tag img](imagens/4.jpeg)
+
+> **Figura 4:** Atributos da tag `<img>`.
+
+No exemplo, as imagens ficam numa subpasta `figuras`, ao lado do arquivo HTML. Para testar, crie essa pasta e coloque nela duas imagens com os nomes `cavalos.jpg` e `praia.jpg`.
 
 ```html
 <!DOCTYPE html>
@@ -135,86 +168,72 @@ As imagens podem melhorar o design e a aparência de uma página da web. Elas s�
 </html>
 ```
 
-![Figura 5: HTML imagem: formato](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/HTML/imagens/5.jpeg)
+Para ver o `alt` funcionando, troque o nome de um dos arquivos no `src` por um que não existe: o navegador não encontra a imagem e mostra o texto alternativo no lugar dela, como no lado direito da Figura 5.
 
-> **Figura 5:** HTML imagem: formato.
+![Figura 5: as imagens no navegador e o texto alternativo de uma imagem não encontrada](imagens/5.jpeg)
 
-[Veja mais exemplos](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/2-imagens).
-[Veja como inserir **imagens dinâmicas**, **audio** e **vídeo**](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/8-m%C3%ADdias).
+> **Figura 5:** À esquerda, as duas imagens carregadas. À direita, o texto alternativo no lugar da imagem que não foi encontrada.
+
+Mais exemplos no repositório:
+
+- [Imagens](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/2-imagens)
+- [Imagens dinâmicas, áudio e vídeo](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/8-m%C3%ADdias)
 
 ---
 
-## HTML Links
+## Links
 
-Links são elementos HTML que permitem a ligação com outros documentos web. Eles são definidos com a tag `<a>` de âncora, ou anchor, em inglês. Ao serem acionados ou clicados, os links redirecionam a página atual para outro documento referenciado na tag.
+Links ligam a página a outros documentos. São criados com a tag `<a>` (de *anchor*, âncora em inglês): quando o usuário clica no link, o navegador abre o documento indicado.
 
-A tag `<a>` também possui alguns atributos, como exemplificado a seguir.
+![Figura 6: atributos da tag a](imagens/6.jpeg)
 
-![Figura 6: HTML links](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/HTML/imagens/6.jpeg)
+> **Figura 6:** Atributos da tag `<a>`.
 
-> **Figura 6:** HTML links.
+| Atributo | O que faz |
+| --- | --- |
+| `href` | O destino do link. É o atributo principal: sem ele, a tag `<a>` não leva a lugar nenhum. |
+| `title` | Texto de dica que aparece quando o mouse passa sobre o link. |
+| `target` | Onde abrir o destino. `_self`, o padrão, abre na mesma janela ou aba. `_blank` abre numa nova janela ou aba. |
 
-<table border="1" cellspacing="0" cellpadding="8" style="border-collapse: collapse; width: 100%;">
-  <thead>
-    <tr>
-      <th colspan="2" style="text-align: left;">Alguns atributos da <em>tag</em> <code>&lt;a&gt;</code></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>href</code></td>
-      <td>O mais importante da <em>tag</em> <code>&lt;a&gt;</code>, pois identifica o destino do <em>link</em>.</td>
-    </tr>
-    <tr>
-      <td><code>title</code></td>
-      <td>Texto “dica” que aparece quando o <em>mouse</em> se move sobre o elemento.</td>
-    </tr>
-    <tr>
-      <td rowspan="2"><code>target</code></td>
-      <td><code>_self</code> : Abre o documento na mesma janela/guia em que foi clicado.</td>
-    </tr>
-    <tr>
-      <td><code>_blank</code> : Abre o documento em uma nova janela ou guia.</td>
-    </tr>
-  </tbody>
-</table>
+O destino do `href` pode ser escrito de três jeitos, e o exemplo usa os três:
 
+- URL absoluta: o endereço completo, com protocolo e domínio, como `https://google.com/`.
+- URL relativa: só o caminho a partir da pasta da página atual. `images.html` aponta para um arquivo que está na mesma pasta.
+- Link de e-mail, que começa com `mailto:`: abre o programa de e-mail do usuário com uma mensagem nova para o endereço indicado.
 
 ```html
 <!DOCTYPE html>
 <html>
   <body>
     <h2>URLs absolutas</h2>
-    <p><a href="https://google.com/" target="_blank" title="Google">Site Google</a></p>
-    <p></p>
-    <a href="https://pucpr.br/"   target="_blank" title="PUCPR">Site PUCPR</a></p>
+    <p><a href="https://google.com/" target="_blank" title="Google">Site do Google</a></p>
+    <p><a href="https://pucpr.br/" target="_blank" title="PUCPR">Site da PUCPR</a></p>
     <h2>URL relativas</h2>
-    <p></p>
-    <a href="images.html" title="Teste de imagens">Images</a></p>
-    <p></p>
-    <a href="headings.html" title="Teste de cabeçalhos">Headings</a></p>
+    <p><a href="images.html" title="Teste de imagens">Images</a></p>
+    <p><a href="headings.html" title="Teste de cabeçalhos">Headings</a></p>
     <h2>Link para e-mail</h2>
-    <p></p>
-    <a href="mailto:nome.sobrenome@site_examplo.com">Envie um e-mail</a></p>
+    <p><a href="mailto:nome.sobrenome@example.com">Envie um e-mail</a></p>
   </body>
 </html>
 ```
 
-![Figura 7: HTML links](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/HTML/imagens/7.jpeg)
+Os dois links relativos só funcionam se existirem os arquivos `headings.html` e `images.html` na mesma pasta. Salve com esses nomes os exemplos das seções [Títulos](#títulos) e [Imagens](#imagens) para testá-los.
 
-> **Figura 7:** HTML links.
+![Figura 7: os três tipos de link no navegador](imagens/7.jpeg)
 
-[Veja mais exemplos](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/7-Links).
+> **Figura 7:** URLs absolutas, URLs relativas e link de e-mail.
+
+[Mais exemplos de links](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/7-Links).
 
 ---
 
-## HTML lists
+## Listas
 
-Podemos agrupar um conjunto de itens relacionados em uma estrutura de lista, que possui três tipos possíveis:
+Uma lista agrupa itens relacionados. O HTML tem três tipos:
 
-* **Unordered HTML list**, ou lista não ordenada, definida com as tags `<ul>` e `</ul>`, sendo cada item identificado com as tags `<li>` e `</li>`.
-* **Ordered HTML list**, ou lista ordenada, definida com as tags `<ol>` e `</ol>`, sendo cada item identificado com as tags `<li>` e `</li>`.
-* **HTML description lists**, ou lista de descrição, definida com as tags `<dl>` e `</dl>`, sendo cada item identificado com as tags `<dt>` e `</dt>`, com sua descrição delimitada pelas tags `<dd>` e `</dd>`.
+- Lista não ordenada (*unordered list*): fica entre `<ul>` e `</ul>`, e cada item, entre `<li>` e `</li>`. O navegador marca os itens com bolinhas.
+- Lista ordenada (*ordered list*): fica entre `<ol>` e `</ol>`, com itens também em `<li>`. O navegador numera os itens.
+- Lista de descrição (*description list*): fica entre `<dl>` e `</dl>`. Cada termo vai entre `<dt>` e `</dt>`, e a descrição dele, entre `<dd>` e `</dd>`.
 
 ```html
 <!DOCTYPE html>
@@ -245,55 +264,59 @@ Podemos agrupar um conjunto de itens relacionados em uma estrutura de lista, que
 </html>
 ```
 
-![Figura 8: HTML listas](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/HTML/imagens/8.jpeg)
+![Figura 8: os três tipos de lista no navegador](imagens/8.jpeg)
 
-> **Figura 8:** HTML listas. 
+> **Figura 8:** Lista não ordenada, lista ordenada e lista de descrição.
 
-[Veja mais exemplos](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/6-listas).
+[Mais exemplos de listas](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/6-listas).
 
 ---
 
-## HTML tables
+## Tabelas
 
-Podemos organizar um conjunto de dados em uma estrutura de tabela, com linhas e colunas. Para tanto, usamos as seguintes tags:
+Uma tabela organiza dados em linhas e colunas. As tags principais são:
 
-* `<table>` e `</table>`: Tags de início e fim de tabela.
-* `<tr>` e `</tr>`: Tags de início e fim de linha.
-* `<th>` e `</th>`: Tags de início e fim de coluna do tipo cabeçalho.
-* `<td>` e `</td>`: Tags de início e fim de coluna simples.
+- `<table>`: a tabela inteira.
+- `<tr>` (*table row*): uma linha.
+- `<th>` (*table header*): uma célula de cabeçalho. O navegador a mostra em negrito e centralizada.
+- `<td>` (*table data*): uma célula comum, de dados.
 
+As células `<th>` e `<td>` podem se estender por mais de uma coluna ou linha:
 
-A formatação de tabelas HTML é feita com CSS. A formatação visual de tabelas no HTML (cores, bordas, textos etc.) é feita com estilos CSS, de Cascading Style Sheets, ou folha de estilos em cascata.
+| Atributo | O que faz |
+| --- | --- |
+| `colspan="n"` | A célula ocupa `n` colunas, unindo células lado a lado. |
+| `rowspan="n"` | A célula ocupa `n` linhas, unindo células uma embaixo da outra. |
 
-Para formatar as bordas das nossas tabelas-exemplo, usamos um pequeno trecho de CSS para desenhar bordas na cor preta e em linha cheia de 1 pixel de largura:
+Por padrão, a tabela não tem bordas. A aparência dela (bordas, cores, espaçamento) é definida com CSS (*Cascading Style Sheets*, ou folhas de estilo em cascata), a linguagem que cuida do visual das páginas. O exemplo usa um trecho curto de CSS, dentro da tag `<style>`, para desenhar uma borda preta de 1 pixel em volta da tabela e de cada célula:
 
 ```html
-<head>    <!-- Comentário HTML: Abre seção <head> --> 
-  <style> /*   Comentário CSS: tags "table", "th" e "td" terão como formatação:  */ 
-    table, th, td {                        
+<head>    <!-- Comentário HTML: Abre seção <head> -->
+  <style> /*   Comentário CSS: tags "table", "th" e "td" terão como formatação:  */
+    table, th, td {
       border: 1px solid black; /* borda de 1 pixel, em linha cheia e na cor preta*/
     }
   </style> <!-- Fecha a seção </style> -->
 </head> <!-- Fecha a seção </head> -->
 ```
 
-### Exemplo de tabelas
+O exemplo completo tem duas tabelas. Na segunda, a célula "Meses" usa `rowspan="3"` e ocupa as três primeiras linhas; na última linha, o valor total usa `colspan="2"` e ocupa as duas colunas da direita.
 
 ```html
 <!DOCTYPE html>
 <html>
-<head>    <!-- Comentário HTML: SPOILER de CSS: formatando o visual de uma tabela --> 
-  <style> /*   Comentário CSS: Os elementos HTML: */ 
+<head>    <!-- Comentário HTML: SPOILER de CSS: formatando o visual de uma tabela -->
+  <style> /*   Comentário CSS: Os elementos HTML: */
     table,                     /* "table" (tag para iniciar tabela),   */
-    th,                        /* "th"    (tag para coluna cabeçalho) e */ 
-    td {                       /* "td     (tag para coluna), terão como formatação: */
+    th,                        /* "th"    (tag para célula de cabeçalho) e */
+    td {                       /* "td"    (tag para célula comum), terão como formatação: */
       border: 1px solid black; /* borda de 1 pixel, em linha cheia e na cor preta*/
     }
-  </style> <!-- Fecha a seção </style>, dentro da seção de cabeçalho do HTM -->
+  </style> <!-- Fecha a seção </style>, dentro da seção de cabeçalho do HTML -->
 </head>
-</table>
+<body>
 <h2>Tabela Exemplo 1</h2>
-<table width="60%"> <!-- Atributo width (largura) = % da tela do navegador. -->
+<table width="60%"> <!-- Atributo width (largura) = % da largura da página. -->
   <tr>
     <th>Itens/Mês</th>
     <th>Janeiro</th>
@@ -313,7 +336,7 @@ Para formatar as bordas das nossas tabelas-exemplo, usamos um pequeno trecho de 
 <h2>Tabela Exemplo 2: atributos colspan e rowspan</h2>
 <table>
   <tr>
-    <th rowspan="3">Meses</th> <!-- Faz a união de 3 LINHAS (row)  --> 
+    <th rowspan="3">Meses</th> <!-- Faz a união de 3 LINHAS (row)  -->
     <th>Mês</th>
     <th>Economia</th>
   </tr>
@@ -323,7 +346,7 @@ Para formatar as bordas das nossas tabelas-exemplo, usamos um pequeno trecho de 
   </tr>
   <tr>
     <td>Fevereiro</td>
-    <td>R$ 80,0</td>
+    <td>R$ 80,00</td>
   </tr>
   <tr>
     <td>Total</td>
@@ -334,33 +357,30 @@ Para formatar as bordas das nossas tabelas-exemplo, usamos um pequeno trecho de 
 </html>
 ```
 
-![Figura 9: HTML tables](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/HTML/imagens/9.jpeg)
+![Figura 9: as duas tabelas no navegador, com rowspan e colspan](imagens/9.jpeg)
 
-> **Figura 9:** HTML tables.
+> **Figura 9:** As duas tabelas do exemplo. Na segunda, `rowspan` une três células na vertical e `colspan` une duas na horizontal.
 
-**Alguns atributos para as _tags_: `<td>` e `<td>`**
+O atributo `width` da primeira tabela ainda funciona, mas é um recurso antigo do HTML: hoje a largura também é definida no CSS. A [apostila de CSS](../CSS/README.md#tabelas) mostra como formatar uma tabela só com CSS.
 
-| Atributo        | Descrição                                                         |
-|-----------------|-------------------------------------------------------------------|
-| `colspan="valor"` | Define quantas células uma **coluna** poderá ter.                |
-| `rowspan="valor"` | Define quantas células uma **linha** poderá ter.                 |
-
-[Veja mais exemplos](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/9-tabela).
+[Mais exemplos de tabelas](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/9-tabela).
 
 ---
 
-## HTML formating (semantica)
+## Formatação de texto
 
-O HTML define alguns elementos de formatação para exibir tipos especiais de textos:
+O HTML tem elementos para marcar tipos especiais de texto. Alguns só mudam a aparência. Outros, chamados semânticos, dizem o que o texto significa: leitores de tela e sites de busca usam esse significado, mesmo quando a aparência é igual. É o caso de `<b>` e `<strong>`, que deixam o texto em negrito, mas só o `<strong>` diz que ele é importante.
 
-* `<b>`: Texto em **negrito**.
-* `<strong>`: Texto <em>importante</em>.
-* `<i>`: Texto em *itálico*.
-* `<em>`: Texto em *destaque*.
-* `<small>`: Texto <small>menor</small>.
-* `<sub>`: Texto <sub>subscrito</sub>.
-* `<sup>`: Texto <sup>sobrescrito</sup>.
-* `<address>`: Usando para endereço, no celular abre o maps.
+| Tag | Para que serve | Aparência padrão |
+| --- | --- | --- |
+| `<b>` | Destaque visual, sem importância especial | Negrito |
+| `<strong>` | Texto importante | Negrito |
+| `<i>` | Texto em outro tom, como um termo estrangeiro ou técnico | Itálico |
+| `<em>` | Ênfase, a palavra que muda o sentido da frase | Itálico |
+| `<small>` | Observações e letras miúdas | Fonte menor |
+| `<sub>` | Subscrito, como o 2 de H₂O | Abaixo da linha |
+| `<sup>` | Sobrescrito, como o 2 de m² | Acima da linha |
+| `<address>` | Dados de contato do autor ou do dono da página: endereço, e-mail, telefone | Itálico |
 
 ```html
 <!DOCTYPE html>
@@ -379,17 +399,25 @@ O HTML define alguns elementos de formatação para exibir tipos especiais de te
 </html>
 ```
 
-![Figura 10: HTML tables](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/HTML/imagens/10.jpeg)
+![Figura 10: formatação de texto no navegador](imagens/10.jpeg)
 
-> **Figura 10:** HTML tables.
+> **Figura 10:** Formatação de texto no navegador.
 
-[Veja mais exemplos](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/5-sem%C3%A2ntica%20(formata%C3%A7%C3%A3o)).
+[Mais exemplos de formatação e semântica](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/5-sem%C3%A2ntica%20%28formata%C3%A7%C3%A3o%29).
 
 ---
 
-## HTML forms
+## Formulários
 
-O elemento HTML `<form>` é utilizado para criar um formulário HTML para entrada do usuário. Ele é um contêiner para diferentes tipos de elementos de entrada, como: campos de texto, caixas de seleção, botões de opção, botões de envio etc.
+O elemento `<form>` cria um formulário, a parte da página onde o usuário digita ou escolhe informações. Ele é um contêiner, ou seja, um elemento que agrupa outros: caixas de texto, botões de opção, caixas de marcar, botão de envio e outros campos.
+
+Três atributos aparecem em quase todo campo:
+
+- `id`: identifica o campo na página. Cada `id` precisa ser único.
+- `name`: o nome com que o valor do campo é enviado (veja [Envio dos dados: GET e POST](#envio-dos-dados-get-e-post)).
+- `value`: o valor inicial do campo ou, nos botões de opção e nas caixas de marcar, o valor enviado quando a opção está marcada.
+
+Cada campo costuma vir com um `<label>`, o rótulo que diz o que preencher. O atributo `for` do `<label>` precisa ter o mesmo valor do `id` do campo: assim, um clique no rótulo seleciona o campo, e o leitor de tela anuncia o nome certo. Os botões de opção (`radio`) com o mesmo `name` formam um grupo, em que só um pode ficar marcado.
 
 ```html
 <!DOCTYPE html>
@@ -397,10 +425,10 @@ O elemento HTML `<form>` é utilizado para criar um formulário HTML para entrad
 <body>
     <h2>Campos de entrada do tipo TEXT</h2>
     <form>
-        <label for="pname">Primeiro nome:</label><br>
+        <label for="pnome">Primeiro nome:</label><br>
         <input type="text" id="pnome" name="pnome" value="João"><br>
-        <label for="uname">Último nome:</label><br>
-        <input type="text" id="lnome" name="unome" value="Silva">
+        <label for="unome">Último nome:</label><br>
+        <input type="text" id="unome" name="unome" value="Silva">
     </form> <br>
     <b>Observe 1</b>: o formulário em si não é visível. <br>
     <b>Observe 2</b>: a largura padrão do campo de texto = <b>20</b> caracteres. <br>
@@ -418,20 +446,20 @@ O elemento HTML `<form>` é utilizado para criar um formulário HTML para entrad
     <br> <hr>
     <h2>Campos de entrada do tipo CHECKBOX</h2>
     <form>
-        <input type="checkbox" id="vehicle1" name="vehicle1" value="Bike">
-        <label for="vehicle1"> I have a bike</label><br>
-        <input type="checkbox" id="vehicle2" name="vehicle2" value="Car">
-        <label for="vehicle2"> I have a car</label><br>
-        <input type="checkbox" id="vehicle3" name="vehicle3" value="Boat">
-        <label for="vehicle3"> I have a boat</label>
+        <input type="checkbox" id="veiculo1" name="veiculo1" value="Bicicleta">
+        <label for="veiculo1"> Eu tenho uma bicicleta.</label><br>
+        <input type="checkbox" id="veiculo2" name="veiculo2" value="Carro">
+        <label for="veiculo2"> Eu tenho um carro</label><br>
+        <input type="checkbox" id="veiculo3" name="veiculo3" value="Barco">
+        <label for="veiculo3"> Eu tenho um barco.</label>
     </form>
     <br> <hr>
-    <h2>Campos de entrada do tipo SUBMIT BUTTON</h2>
-    <form action="https://www.w3schools.com/action_page.php" target="_self" >
-        <label for="pname">Primeiro nome:</label><br>
-        <input type="text" id="pnome" name="pnome" value="Maria"><br>
-        <label for="uname">Último nome:</label><br>
-        <input type="text" id="lnome" name="unome" value="Flores"><br><br>
+    <h2>Campo de entrada do tipo SUBMIT BUTTON</h2>
+    <form action="https://www.w3schools.com/action_page.php" target="_self">
+        <label for="pnome2">Primeiro nome:</label><br>
+        <input type="text" id="pnome2" name="pnome" value="Maria"><br>
+        <label for="unome2">Último nome:</label><br>
+        <input type="text" id="unome2" name="unome" value="Flores"><br><br>
         <input type="submit" value="Submit">
     </form>
     <p>Ao clicar no botão "Submit", os dados do formulário serão enviados para uma página do W3Schools: "action_page.php".</p>
@@ -439,106 +467,100 @@ O elemento HTML `<form>` é utilizado para criar um formulário HTML para entrad
 </html>
 ```
 
-![Figura 11: HTML tables](https://github.com/marcospontoexe/HTML5-CSS3/blob/main/HTML/imagens/11.jpeg)
+![Figura 11: campos de texto, botões de opção, caixas de marcar e botão de envio no navegador](imagens/11.jpeg)
 
-> **Figura 11:** HTML tables.
+> **Figura 11:** Tipos de campo no navegador.
 
-<h3>Alguns atributos da tag &lt;form&gt;</h3>
-<table>
-  <tr><th>Atributo</th><th>Descrição</th></tr>
-  <tr><td><code>action</code></td><td>Define a ação a ser executada quando o formulário for enviado</td></tr>
-  <tr>
-    <td><code>target</code></td>
-    <td>
-      Identifica onde abrir o documento vinculado. Pode ter os valores:<br>
-      <strong>_self</strong> : Abre o documento na mesma janela/guia em que foi clicado.<br>
-      <strong>_blank</strong> : Abre o documento em uma nova janela ou guia.
-    </td>
-  </tr>
-  <tr>
-    <td><code>method</code></td>
-    <td>
-      Especifica qual método do protocolo HTTP será usado ao enviar os dados do formulário:<br>
-      <strong>GET</strong> Os dados do formulário são enviados como variáveis de URL.<br>
-      <strong>POST</strong> Os dados do formulário são enviados como transação de postagem HTTP.
-    </td>
-  </tr>
-  <tr>
-    <td><code>autocomplete</code></td>
-    <td>
-      Indica se formulário deve ter o preenchimento automático.<br>
-      <strong>on</strong> : Ativa o preenchimento automático.<br>
-      <strong>off</strong> : Desativa o preenchimento automático.
-    </td>
-  </tr>
-</table>
+No último formulário, os campos usam os ids `pnome2` e `unome2` porque os ids `pnome` e `unome` já estão em uso no primeiro formulário da mesma página. O `name` pode se repetir, já que cada formulário envia só os próprios campos.
 
-<h3>Alguns elementos subordinados à tag &lt;form&gt;</h3>
-<table>
-  <tr>
-    <th>&lt;input&gt; - Elemento pode ser exibido de várias maneiras, dependendo do atributo type.</th>
-    <th>Descrição</th>
-  </tr>
-  <tr><td>&lt;input type="checkbox"&gt;</td><td>Define um botão de escolha, do tipo caixa, para seleção de VÁRIOS valores.</td></tr>
-  <tr><td>&lt;input type="color"&gt;</td><td>Define um campo de entrada para escolha de cor.</td></tr>
-  <tr><td>&lt;input type="date"&gt;</td><td>Define um campo de entrada do tipo data.</td></tr>
-  <tr><td>&lt;input type="datetime-local"&gt;</td><td>Define um campo de entrada do tipo data e hora.</td></tr>
-  <tr><td>&lt;input type="email"&gt;</td><td>Define um campo de entrada do tipo endereço de e-mail.</td></tr>
-  <tr><td>&lt;input type="file"&gt;</td><td>Define um campo de seleção de arquivo e um botão "Procurar" para uploads de arquivos.</td></tr>
-  <tr><td>&lt;input type="hidden"&gt;</td><td>Define um campo de entrada não visível ao usuário.</td></tr>
-  <tr><td>&lt;input type="image"&gt;</td><td>Define uma imagem como botão de envio.</td></tr>
-  <tr><td>&lt;input type="month"&gt;</td><td>Permite que o usuário selecione um mês e ano.</td></tr>
-  <tr><td>&lt;input type="number"&gt;</td><td>Define um campo de entrada de número.</td></tr>
-  <tr><td>&lt;input type="password"&gt;</td><td>Define um campo de entrada de senha.</td></tr>
-  <tr><td>&lt;input type="radio"&gt;</td><td>Define um botão de escolha, do tipo rádio, para seleção de ÚNICO valor.</td></tr>
-  <tr><td>&lt;input type="range"&gt;</td><td>Define um campo de entrada do tipo deslizante.</td></tr>
-  <tr><td>&lt;input type="reset"&gt;</td><td>Define um botão para limpar todos os campos do formulário.</td></tr>
-  <tr><td>&lt;input type="submit"&gt;</td><td>Define um botão para enviar dados de formulário.</td></tr>
-  <tr><td>&lt;input type="search"&gt;</td><td>Define um campo de entrada de texto com finalidade de busca.</td></tr>
-  <tr><td>&lt;input type="tel"&gt;</td><td>Campo de entrada do tipo telefone.</td></tr>
-  <tr><td>&lt;input type="text"&gt;</td><td>Campo de entrada de texto de linha única.</td></tr>
-  <tr><td>&lt;input type="time"&gt;</td><td>Permite que o usuário selecione um horário.</td></tr>
-  <tr><td>&lt;input type="url"&gt;</td><td>Campo de entrada que deve conter um endereço de URL.</td></tr>
-</table>
+[Mais exemplos de formulários](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/11-formulario).
 
-[Veja mais exemplos para formulário](https://github.com/marcospontoexe/HTML5-CSS3/tree/main/HTML/Material%20did%C3%A1tico/Curso%20em%20v%C3%ADdeo/11-formulario).
+### Atributos da tag form
 
-### Métodos para envio de dados de formulário
+| Atributo | O que faz |
+| --- | --- |
+| `action` | Para onde os dados vão quando o formulário é enviado: o endereço da página ou do programa que vai recebê-los. |
+| `target` | Onde abrir a resposta do envio. `_self`, o padrão, abre na mesma janela ou aba; `_blank`, numa nova. |
+| `method` | O método HTTP usado no envio: `get`, o padrão, ou `post`. A diferença está em [Envio dos dados: GET e POST](#envio-dos-dados-get-e-post). |
+| `autocomplete` | Liga (`on`) ou desliga (`off`) o preenchimento automático do navegador. |
 
-Para entender o envio de dados via formulário HTML, precisamos saber o que é **HTTP** e o que são **métodos de envio**. Veja as descrições a seguir.
+### Tipos de campo input
 
-* **HTTP**, do inglês *Hypertext Transfer Protocol*, é um protocolo de comunicação da internet que controla a transferência de hipertextos, ou documentos web. Quando inserimos uma URL na barra de endereços do navegador, estamos solicitando um documento web, via protocolo HTTP, ao site web da URL.
+O `<input>` muda de forma conforme o valor do atributo `type`. Quando o `type` não é informado, o campo é de texto.
 
-* **HTTPS** acrescenta a palavra “*secure*” (“segurança”, em inglês) à sigla do HTTP. Isso significa que será utilizado um certificado **SSL** (*Secure Sockets Layer*, ou camada de segurança de socket) para **criptografar**, ou codificar, todas as trocas de mensagens que trafegam pela internet, garantindo a **confidencialidade** e **autenticidade** dessas mensagens. Ou seja, o SSL mantém a segurança das conexões via HTTP e impede que criminosos leiam ou modifiquem as informações transferidas entre dois sistemas, de um modelo de aplicação cliente-servidor.
+| `type` | Campo |
+| --- | --- |
+| `checkbox` | Caixa de marcar. Num grupo de caixas, o usuário pode marcar várias. |
+| `color` | Seletor de cor. |
+| `date` | Data. |
+| `datetime-local` | Data e hora. |
+| `email` | Endereço de e-mail. O navegador confere o formato antes de enviar. |
+| `file` | Escolha de um arquivo para envio (*upload*), com o botão "Procurar". |
+| `hidden` | Campo invisível para o usuário, enviado junto com os outros. |
+| `image` | Uma imagem que funciona como botão de envio. |
+| `month` | Mês e ano. |
+| `number` | Número. |
+| `password` | Senha. Os caracteres digitados ficam ocultos. |
+| `radio` | Botão de opção. Num grupo com o mesmo `name`, só uma opção fica marcada. |
+| `range` | Controle deslizante. |
+| `reset` | Botão que volta todos os campos do formulário aos valores iniciais. |
+| `search` | Texto para busca. |
+| `submit` | Botão que envia o formulário. |
+| `tel` | Telefone. |
+| `text` | Texto de uma linha só. |
+| `time` | Horário. |
+| `url` | Endereço web (URL). |
 
-> **Resumindo**: o HTTP funciona como um protocolo de **solicitação-resposta** entre um cliente e um servidor.
+Além do `<input>`, os formulários usam o `<select>`, uma lista de opções (há um exemplo na [apostila de CSS](../CSS/README.md#formulários)), e o `<textarea>`, para textos de várias linhas.
 
-O lado **servidor** da aplicação recebe solicitações via HTTP quando acionamos o botão **submit** para “envio” de dados em um formulário HTML.
+### Envio dos dados: GET e POST
 
-Esses dados podem ser enviados de duas formas, denominadas **métodos GET** e **POST**.
+Dois conceitos explicam o que acontece no envio:
 
-* O método **GET**: utilizado para enviar dados de **solicitação-resposta** de um *cliente* para um servidor. Os dados enviados na solicitação serão acrescentados no final do endereço da URL, no formato de pares *nome/valor*. 
-Veja o exemplo a seguir:
-`/test/demo_form.php?name1=value1&name2=value2`
-  Algumas observações sobre solicitações **GET**:
-  * Permanecem no histórico do navegador.
-  * Nunca devem ser usadas ao lidar com dados confidenciais.
-  * Têm restrições de comprimento, pois devem caber na URL.
+- HTTP (*Hypertext Transfer Protocol*) é o protocolo, isto é, o conjunto de regras que o navegador e o servidor usam para conversar. Funciona por pedido e resposta: o navegador faz uma requisição ("me mande a página X"), e o servidor devolve uma resposta. Digitar um endereço na barra do navegador já é fazer uma requisição HTTP.
+- HTTPS é o HTTP com uma camada de segurança (o S vem de *secure*, seguro em inglês). As mensagens trafegam criptografadas, ou seja, codificadas, pelo protocolo TLS, sucessor do antigo SSL (*Secure Sockets Layer*). A criptografia garante a confidencialidade (ninguém no caminho lê os dados) e a autenticidade (o site é quem diz ser), e impede que alguém altere as mensagens entre o navegador e o servidor.
 
-* Método **POST**: utilizado para enviar dados de **solicitação-resposta** de
-um *cliente* para um servidor. Os dados enviados na solicitação são
-armazenados no corpo da mensagem HTTP, e não na URL!
-Veja o exemplo a seguir:
-`POST /teste/demo_form.php HTTP/1.1`
-Host: 
-www.acme.com
-name1=value1&name2=value2
-  Algumas observações sobre solicitações **POST**:
-  * Não permanecem no histórico do navegador.
-  * Indicadas para lidar com dados confidenciais.
-  * Não têm restrições de comprimento, pois são enviadas no corpo da mensagem, e não na URL
+Quando o usuário clica no botão de envio (*submit*), o navegador faz uma requisição HTTP para o endereço do `action`. Os dados vão em pares `nome=valor`, em que o nome vem do atributo `name` de cada campo. O atributo `method` define onde esses pares viajam:
 
+```mermaid
+sequenceDiagram
+    actor U as Usuário
+    participant N as Navegador
+    participant S as Servidor
+    U->>N: Preenche o formulário e clica em Enviar
+    alt method="get"
+        N->>S: GET /teste/demo_form.php?nome1=valor1&nome2=valor2
+    else method="post"
+        N->>S: POST /teste/demo_form.php, com os dados no corpo da mensagem
+    end
+    S-->>N: Resposta com uma página HTML
+    N-->>U: Mostra a página de resposta
+```
 
+Leia o diagrama de cima para baixo: cada seta é uma mensagem entre os participantes. O bloco do meio mostra as duas alternativas de envio. Com GET, os dados vão colados na própria URL; com POST, vão dentro da mensagem. Nos dois casos, o servidor responde com uma página.
 
+**GET.** Os dados vão no fim da URL, depois de um `?`, separados por `&`:
 
+```text
+/teste/demo_form.php?nome1=valor1&nome2=valor2
+```
 
+- A URL com os dados fica no histórico do navegador e pode ser salva nos favoritos.
+- Não serve para dados sensíveis, como senhas, que ficariam visíveis na barra de endereço e no histórico.
+- O tamanho é limitado, porque os dados precisam caber na URL.
+- É o método padrão do formulário e o mais indicado para buscas e filtros.
+
+**POST.** Os dados vão no corpo da mensagem HTTP, e não na URL:
+
+```http
+POST /teste/demo_form.php HTTP/1.1
+Host: www.example.com
+
+nome1=valor1&nome2=valor2
+```
+
+- Os dados não ficam no histórico nem na barra de endereço.
+- É o método para dados sensíveis, sempre junto com HTTPS. O POST tira os dados da URL, mas quem os protege no caminho é a criptografia do HTTPS.
+- Não tem o limite de tamanho da URL, então serve para textos longos e para o envio de arquivos.
+
+Para receber um POST, o servidor precisa de um programa que leia os dados. Sites estáticos, como os publicados no GitHub Pages, não têm esse programa e respondem ao POST com o erro 405 (método não permitido). Por isso, os formulários dos projetos deste repositório publicados no site usam GET.
